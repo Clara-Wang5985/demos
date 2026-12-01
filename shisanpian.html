@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十三篇 · 项目详解 · 王皓莹</title>
+<meta name="description" content="《孙子兵法》十三篇单机策略游戏：十三关十三套机制、数值验证与事故复盘。">
+<style>
+  :root{
+    --ink:#221B13; --ink2:#4A3E2E; --paper:#F7F1E3; --paper2:#FFFDF7; --line:#D8CBB0;
+    --seal:#B23A26; --muted:#7A6A52; --green:#1F5C3A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);line-height:1.85;
+    font-family:"Songti SC","SimSun","Noto Serif SC",serif}
+  .page{max-width:920px;margin:0 auto;padding:52px 22px 88px;background:var(--paper2);
+    border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .back{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12.5px;
+    letter-spacing:1px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--seal)}
+  .kicker{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;
+    letter-spacing:5px;color:var(--seal);margin:18px 0 0}
+  h1{font-size:40px;letter-spacing:8px;margin:8px 0 12px;font-weight:400}
+  h2{font-size:21px;letter-spacing:3px;margin:52px 0 12px;font-weight:400;
+    border-bottom:1px solid var(--line);padding-bottom:8px}
+  h3{font-size:16px;letter-spacing:1px;margin:24px 0 6px;font-weight:400}
+  p{margin:10px 0;font-size:15px}
+  .lead{font-size:16.5px;color:var(--ink2)}
+  .meta{display:flex;flex-wrap:wrap;gap:14px 26px;margin:22px 0 0;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:1px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:400}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  th{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11.5px;
+    letter-spacing:2px;color:var(--muted);font-weight:400}
+  td.n{font-family:"PingFang SC","Microsoft YaHei",sans-serif;white-space:nowrap}
+  .grid2{display:grid;grid-template-columns:1fr;gap:14px}
+  .card{border:1px solid var(--line);padding:14px 16px;background:#fff}
+  .card .t{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;
+    letter-spacing:3px;color:var(--seal);margin-bottom:6px}
+  .card p{margin:4px 0;font-size:14px}
+  .kv{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12.5px;letter-spacing:.5px;color:var(--muted)}
+  .quote{border-left:3px solid var(--seal);padding:6px 16px;margin:18px 0;color:var(--ink2);
+    background:#FBF6E9;font-size:14.5px}
+  .live{border:1px solid var(--seal);background:#FBF6E9;padding:14px 18px;margin:24px 0 4px;display:grid;gap:4px}
+  .live-t{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;letter-spacing:4px;color:var(--seal)}
+  .live-u{font-family:Consolas,monospace;font-size:15.5px;color:var(--ink);text-decoration:none;
+    border-bottom:1px solid var(--seal);justify-self:start;word-break:break-all}
+  .live-d{font-size:13px;color:var(--muted)}
+  .live-d a{color:var(--seal);text-decoration:none;border-bottom:1px dotted var(--seal)}
+  code{font-family:Consolas,monospace;font-size:13px;background:#F1E9D8;padding:1px 5px;border-radius:2px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px}
+  .flow span{border:1px solid var(--line);padding:5px 10px;background:#fff}
+  .flow i{color:var(--seal);font-style:normal}
+  .figs{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0}
+  .figs figure{margin:0;border:1px solid var(--line);background:#fff}
+  .figs img{width:100%;display:block}
+  .figs figcaption{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11.5px;
+    color:var(--muted);padding:7px 9px;border-top:1px solid var(--line)}
+  footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:1px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  @media (min-width:720px){
+    .page{padding:60px 48px 96px}
+    h1{font-size:46px}
+    .grid2{grid-template-columns:1fr 1fr}
+    .figs{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a class="back" href="index.html">← 返回作品集</a>
+  <div class="kicker">独立项目 ／ 单机策略</div>
+  <h1>十三篇</h1>
+  <p class="lead">一个人、一卷兵法、十三场判断。以《孙子兵法》十三篇为骨架做的可玩原型：每篇一关，
+    每一关的规则都跟着这一篇的谋略变，玩家要在「算」与「打」之间做判断。</p>
+
+  <div class="live">
+    <div class="live-t">在线试玩</div>
+    <a class="live-u" href="https://clara-wang5985.github.io/shisanpian/">clara-wang5985.github.io/shisanpian</a>
+    <div class="live-d">打开即玩，无需安装；建议横屏或按 F11 全屏。
+      Windows 免安装版：<a href="https://github.com/Clara-Wang5985/shisanpian/releases/download/v1.0.0/Shisanpian-1.0.0-portable.exe">Shisanpian-1.0.0-portable.exe（69 MB）</a>　·　
+      <a href="https://github.com/Clara-Wang5985/shisanpian/releases/tag/v1.0.0">发行说明</a>　·　
+      <a href="https://github.com/Clara-Wang5985/shisanpian">源码仓库</a></div>
+  </div>
+
+  <div class="meta">
+    <div>形态　<b>可玩原型（单文件 Web ＋ 桌面版）＋ GDD ＋ 关卡配置表 ＋ 平衡校验脚本</b></div>
+    <div>规模　<b>13 关 · 13 套机制 · 65 项数值</b></div>
+    <div>周期　<b>约 6 周迭代（v1 → v32）</b></div>
+  </div>
+
+  <h2>一、设计问题</h2>
+  <p>《孙子兵法》十三篇本身就是十三种不同的决策方式：计篇要算，作战篇要快，谋攻篇要绕，形篇要忍，
+    九地篇要敢。把它做成游戏，等于要把十三种「判断」翻译成十三套可执行的规则——
+    题材天然自带系统，正好可以把规则、数值和反馈一次做完整。</p>
+  <div class="quote">设计约束：每关必须有一个「看不懂规则就会输」的陷阱，和一个「看懂了就能赢」的解；
+    十三关不能是同一个循环换倍率。</div>
+
+  <h2>二、核心循环</h2>
+  <div class="flow">
+    <span>侦察（情报区间）</span><i>→</i><span>判断（打／不打／换路）</span><i>→</i>
+    <span>行动（出击／专属战法）</span><i>→</i><span>回合结算（粮草、敌情变化）</span><i>→</i>
+    <span>关末三选一（智／勇／仁）</span>
+  </div>
+  <p>伤害 <code>max(1, round((兵力 + 勇 + 英雄加成) × 倍率 × 波动))</code>，波动 ±25%，
+    单次伤害上限为敌营初始兵力的 55%，避免一战定胜负；我方损失 <code>max(1, ceil(伤害 / 18))</code>。
+    兵力跨关继承，关末三选一每项 4 级封顶。</p>
+
+  <h2>三、十三关：一关一套判断</h2>
+  <table>
+    <tr><th>篇</th><th>要玩家做的判断</th><th>陷阱（不看规则会输）</th></tr>
+    <tr><td class="n">计篇</td><td>先侦察，在情报区间里判断该不该打</td><td>不看区间就冲</td></tr>
+    <tr><td class="n">作战篇</td><td>粮草每回合 −2，速胜还是拖</td><td>拖回合至断粮</td></tr>
+    <tr><td class="n">谋攻篇</td><td>离间破谋、断援绝交，两层齐则城自溃；硬攻固定 8 伤、损 3 兵</td><td>只硬攻，第 4 回合援军夹击</td></tr>
+    <tr><td class="n">形篇</td><td>按兵积形，形满四层守军折半</td><td>忍不住提前出手，形归零且敌固守</td></tr>
+    <tr><td class="n">势篇</td><td>正兵同回合咬住，奇兵 ×3</td><td>先出奇兵，侧翼无人牵制</td></tr>
+    <tr><td class="n">虚实篇</td><td>三营每 3 回合重排虚实，靠佯攻把兵骗错方向</td><td>不佯攻，总打在最实的营</td></tr>
+    <tr><td class="n">军争篇</td><td>弃 4 兵委军，换粮草不再流失</td><td>舍不得兵，粮尽而败</td></tr>
+    <tr><td class="n">九变篇</td><td>敌态轮转：出战 ×1.6／闭营 0／佯退 ×0.3 且中伏</td><td>不看敌态乱打</td></tr>
+    <tr><td class="n">行军篇</td><td>择地：高地 +3／近水 −3 且暴露／林中损耗减半</td><td>站错地形硬打</td></tr>
+    <tr><td class="n">地形篇</td><td>先取高地还是先扫原野，顺序决定后面好不好打</td><td>先动原野，高地 +10 且原野更难</td></tr>
+    <tr><td class="n">九地篇</td><td>沉舟自损 4，换全军 ×2</td><td>不沉舟，打不动</td></tr>
+    <tr><td class="n">火攻篇</td><td>遣内应 ＋ 顺风回合，一次烧掉四成</td><td>逆风点火，或全程硬打</td></tr>
+    <tr><td class="n">用间篇</td><td>用间直接看真值，20% 被发现；敌每回合 +14</td><td>只靠侦察，敌人补不完</td></tr>
+  </table>
+
+  <div class="figs">
+    <figure><img src="assets/c1.png" alt="谋攻篇战斗界面：情报、兵力、敌军状态与战法按钮"><figcaption>谋攻篇：离间与断援两层齐备后，城防自行瓦解</figcaption></figure>
+    <figure><img src="assets/c2.png" alt="卷首：历史情境与同行人物"><figcaption>每关开场的卷首：交代年份、局势与同行人物</figcaption></figure>
+  </div>
+
+  <h2>四、平衡验证：用数据说话</h2>
+  <p>每关按本关编制兵力进关，各跑 25 局随机对局，并单独跑一条「错误打法」对照组，
+    确认陷阱真的会让人输。下面是 v15 的验收结果，后续版本沿用同一判据。
+    判定标准：单关胜率 92%–100%，对照打法胜率 ≤5%。</p>
+  <table>
+    <tr><th>关</th><th>胜率</th><th>平均回合／上限</th><th>错误打法对照</th></tr>
+    <tr><td class="n">计篇</td><td>25/25</td><td>2.4 / 6</td><td>不看区间硬冲：兵力耗尽</td></tr>
+    <tr><td class="n">作战篇</td><td>25/25</td><td>2.7 / 5</td><td>拖回合：断粮</td></tr>
+    <tr><td class="n">谋攻篇</td><td>25/25</td><td>2.0 / 10</td><td>只硬攻：援军到，失败</td></tr>
+    <tr><td class="n">形篇</td><td>25/25</td><td>6.0 / 8</td><td>提前出手：0/25 胜</td></tr>
+    <tr><td class="n">势篇</td><td>25/25</td><td>2.6 / 10</td><td>先奇后正：0/25 胜</td></tr>
+    <tr><td class="n">虚实篇</td><td>24/25</td><td>7.9 / 12</td><td>不佯攻：伤害打在实的营</td></tr>
+    <tr><td class="n">军争篇</td><td>25/25</td><td>5.2 / 7</td><td>不委军：0/25 胜</td></tr>
+    <tr><td class="n">九变篇</td><td>25/25</td><td>6.9 / 10</td><td>不看敌态：撞墙</td></tr>
+    <tr><td class="n">行军篇</td><td>25/25</td><td>4.8 / 9</td><td>站错地形：伤害不足</td></tr>
+    <tr><td class="n">地形篇</td><td>25/25</td><td>4.8 / 5</td><td>先扫原野：0/25 胜</td></tr>
+    <tr><td class="n">九地篇</td><td>25/25</td><td>3.3 / 4</td><td>不沉舟：0/25 胜</td></tr>
+    <tr><td class="n">火攻篇</td><td>25/25</td><td>4.0 / 7</td><td>全程硬打：0/25 胜</td></tr>
+    <tr><td class="n">用间篇</td><td>25/25</td><td>4.0 / 4</td><td>只靠侦察：2/25 胜</td></tr>
+  </table>
+  <p class="kv">全战役连打 8 局：8/8 通关，通关时余兵 22–24。</p>
+
+  <h3>一次真实的事故（已写入 GDD 2.4 节）</h3>
+  <p>上线前做全战役连打，6 局只赢了 2 局，失败集中在第八、十、十一篇。逐回合追踪第十一篇：
+    带 21 兵进关 → 沉舟后 17 → 之后四回合只打出 27／20／14／11，合计 72，差 28 点打不完。
+    根因不是「关卡太难」，而是进关补兵的公式<br>
+    <code>base = min(26, max(10, 兵力 + 补兵))</code><br>
+    完全忽略了每关自己的编制；而单关测试又把兵力强制设成 20，正好把这个洞盖住了。
+    修正为 <code>base = min(26, max(本关编制, 10, 上关余兵 + 补兵))</code>，并上调六关编制。
+    这里做了一个取舍：跨关继承的连续性被抹平一部分，换来的是任何一关都不会必然打不过。</p>
+
+  <h2>五、交付物</h2>
+  <div class="grid2">
+    <div class="card"><div class="t">可玩原型</div>
+      <p>单文件 Web 原型 ＋ Windows 桌面版，含 13 关完整流程、自动／手动存档、剧情卷首、故事脉络与成就解锁。</p>
+      <p class="kv">零外部依赖：立绘内嵌、场景矢量绘制、音乐音效实时合成</p>
+      <p class="kv">已上线 GitHub Pages 公开可玩</p></div>
+    <div class="card"><div class="t">设计文档（GDD）</div>
+      <p>系统拆解、十三关机制表、数值表、验证数据、事故复盘，5 章 2 万余字。</p>
+      <p class="kv">保留了「为什么这样设计」的取舍记录，便于评审判断设计思路</p></div>
+    <div class="card"><div class="t">关卡配置表</div>
+      <p>在线表三张子表：关卡总表（13 行 × 14 列）、数值参数（42 项）、验证数据（28 行）。</p>
+      <p class="kv">数值改动即改表，程序从表读数</p></div>
+    <div class="card"><div class="t">平衡校验</div>
+      <p>每关 1000 局的自动对局脚本，输出胜率、平均回合、平均剩兵，作为每次改数值前的门槛。</p>
+      <p class="kv">引擎侧骨架：<code>Simulation.RunAll(data, 1000)</code></p></div>
+  </div>
+
+  <h2>六、实现形态</h2>
+  <p>原型是单文件，固定 1280×720 设计画布，按窗口等比缩放，任何尺寸下都完整呈现、不出滚动条。
+    立绘内嵌、场景运行时绘制、背景音乐与 30 余种操作音效实时合成，不依赖外部资源。
+    存档支持自动档＋三格手动档，并可导出成文件带到别处继续。</p>
+  <p>引擎侧给出数据驱动的骨架：<code>ChapterDef</code> / <code>BattleState</code> / <code>IChapterRule</code>
+    策略接口，十三关共用一个战斗场景，机制按 <code>chapter.rule</code> 装配，数值只从 JSON 读。</p>
+
+  <h2>七、三个设计判断</h2>
+  <p><b>机制不是加按钮，是改判断。</b>十三关早期做过「同一个循环加不同倍率」的版本，玩两关就腻。
+    改成每关一种判断方式之后，玩家必须真的读规则，关卡之间才有差别。</p>
+  <p><b>平衡要用对照组证明。</b>只测「聪明打法能赢」没有意义，必须证明「错误打法会输」，
+    否则陷阱就是装饰。十三关的对照打法里有六关是 0/25。</p>
+  <p><b>观感也是系统的一部分。</b>玩家反馈「要上下滚动才能看到自己的状态」，这不是美术问题，
+    是信息摆放问题。把战斗内改成固定两栏＋常驻状态条之后，同一套数值的手感完全不同。</p>
+
+  <footer>
+    王皓莹 · 2026　｜　<a href="index.html">返回作品集</a>　·　
+    <a href="https://github.com/Clara-Wang5985/shisanpian">源码仓库</a>
+  </footer>
+
+</div>
+</body>
+</html>
