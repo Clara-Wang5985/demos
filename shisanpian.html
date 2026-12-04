@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>十三篇 · 项目详解 · 王皓莹</title>
-<meta name="description" content="《孙子兵法》十三篇单机策略游戏：十三关十三套机制、数值验证与事故复盘。">
+<meta name="description" content="《孙子兵法》十三篇手机横屏策略游戏：十三关十三套机制、数值验证与事故复盘。">
 <style>
   :root{
     --ink:#221B13; --ink2:#4A3E2E; --paper:#F7F1E3; --paper2:#FFFDF7; --line:#D8CBB0;
@@ -73,24 +73,24 @@
 <div class="page">
 
   <a class="back" href="index.html">← 返回作品集</a>
-  <div class="kicker">独立项目 ／ 单机策略</div>
+  <div class="kicker">独立项目 ／ 横屏策略</div>
   <h1>十三篇</h1>
-  <p class="lead">一个人、一卷兵法、十三场判断。以《孙子兵法》十三篇为骨架做的可玩原型：每篇一关，
-    每一关的规则都跟着这一篇的谋略变，玩家要在「算」与「打」之间做判断。</p>
+  <p class="lead">一个人、一卷兵法、十三场判断。以《孙子兵法》十三篇为骨架做的策略游戏：每篇一关，
+    每一关的规则都跟着这一篇的谋略变，玩家要在「算」与「打」之间做判断。
+    现在是手机横屏单文件版，3.3 MB，浏览器打开即玩。</p>
 
   <div class="live">
-    <div class="live-t">在线试玩</div>
-    <a class="live-u" href="https://clara-wang5985.github.io/shisanpian/">clara-wang5985.github.io/shisanpian</a>
-    <div class="live-d">打开即玩，无需安装；建议横屏或按 F11 全屏。
-      Windows 免安装版：<a href="https://github.com/Clara-Wang5985/shisanpian/releases/download/v1.0.0/Shisanpian-1.0.0-portable.exe">Shisanpian-1.0.0-portable.exe（69 MB）</a>　·　
-      <a href="https://github.com/Clara-Wang5985/shisanpian/releases/tag/v1.0.0">发行说明</a>　·　
+    <div class="live-t">手机试玩</div>
+    <a class="live-u" href="https://clarawang.top">clarawang.top</a>
+    <div class="live-d">手机浏览器打开即玩，无需安装；竖着拿会自动转成横版，点右下「转向」可调方向。
+      单文件 <a href="https://github.com/Clara-Wang5985/shisanpian/releases">发行版（3.3 MB）</a>　·　
       <a href="https://github.com/Clara-Wang5985/shisanpian">源码仓库</a></div>
   </div>
 
   <div class="meta">
-    <div>形态　<b>可玩原型（单文件 Web ＋ 桌面版）＋ GDD ＋ 关卡配置表 ＋ 平衡校验脚本</b></div>
+    <div>形态　<b>手机横屏单文件 Web ＋ GDD ＋ 关卡配置表 ＋ 平衡校验脚本</b></div>
     <div>规模　<b>13 关 · 13 套机制 · 65 项数值</b></div>
-    <div>周期　<b>约 6 周迭代（v1 → v32）</b></div>
+    <div>周期　<b>持续迭代（v1 → v66）</b></div>
   </div>
 
   <h2>一、设计问题</h2>
@@ -167,9 +167,9 @@
   <h2>五、交付物</h2>
   <div class="grid2">
     <div class="card"><div class="t">可玩原型</div>
-      <p>单文件 Web 原型 ＋ Windows 桌面版，含 13 关完整流程、自动／手动存档、剧情卷首、故事脉络与成就解锁。</p>
+      <p>手机横屏单文件 Web，含 13 关完整流程、8 位角色立绘与幕间演出、自动／手动存档、剧情卷首、故事脉络与成就解锁。</p>
       <p class="kv">零外部依赖：立绘内嵌、场景矢量绘制、音乐音效实时合成</p>
-      <p class="kv">已上线 GitHub Pages 公开可玩</p></div>
+      <p class="kv">已上线 https://clarawang.top 公开可玩</p></div>
     <div class="card"><div class="t">设计文档（GDD）</div>
       <p>系统拆解、十三关机制表、数值表、验证数据、事故复盘，5 章 2 万余字。</p>
       <p class="kv">保留了「为什么这样设计」的取舍记录，便于评审判断设计思路</p></div>
@@ -182,17 +182,21 @@
   </div>
 
   <h2>六、实现形态</h2>
-  <p>原型是单文件，固定 1280×720 设计画布，按窗口等比缩放，任何尺寸下都完整呈现、不出滚动条。
-    立绘内嵌、场景运行时绘制、背景音乐与 30 余种操作音效实时合成，不依赖外部资源。
+  <p>成品是单文件，固定 1280×720 设计画布，按屏幕等比缩放，任何尺寸下都完整呈现、不出滚动条。
+    手机竖屏时整块画面旋转 90°，一打开就是横版铺满；避让刘海与挖孔，右下角可手动转向。
+    8 位角色立绘内嵌、场景运行时绘制、背景音乐与 30 余种操作音效实时合成，不依赖外部资源。
     存档支持自动档＋三格手动档，并可导出成文件带到别处继续。</p>
   <p>引擎侧给出数据驱动的骨架：<code>ChapterDef</code> / <code>BattleState</code> / <code>IChapterRule</code>
     策略接口，十三关共用一个战斗场景，机制按 <code>chapter.rule</code> 装配，数值只从 JSON 读。</p>
 
-  <h2>七、三个设计判断</h2>
+  <h2>七、四个设计判断</h2>
   <p><b>机制不是加按钮，是改判断。</b>十三关早期做过「同一个循环加不同倍率」的版本，玩两关就腻。
     改成每关一种判断方式之后，玩家必须真的读规则，关卡之间才有差别。</p>
   <p><b>平衡要用对照组证明。</b>只测「聪明打法能赢」没有意义，必须证明「错误打法会输」，
     否则陷阱就是装饰。十三关的对照打法里有六关是 0/25。</p>
+  <p><b>做不好的就砍掉。</b>人物配音做过一版，五个角色五段音色，但同一个角色在不同段落的声线对不上，
+    一开口就出戏。最后整体移除，改用立绘的入场、呼吸和视线朝向承担情绪。宁可少一个功能，
+    也不留一个「听起来不对」的半成品。</p>
   <p><b>观感也是系统的一部分。</b>玩家反馈「要上下滚动才能看到自己的状态」，这不是美术问题，
     是信息摆放问题。把战斗内改成固定两栏＋常驻状态条之后，同一套数值的手感完全不同。</p>
 
