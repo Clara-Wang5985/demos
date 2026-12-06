@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十三篇 · 游戏设计文档（GDD）· 王皓莹</title>
+<meta name="description" content="《十三篇》游戏设计文档：简要设计、详细设计与游戏流程表，含十三关机制、数值验证与实测数据。">
+<style>
+  :root{
+    --ink:#221B13; --ink2:#4A3E2E; --paper:#F7F1E3; --paper2:#FFFDF7; --line:#D8CBB0;
+    --seal:#B23A26; --muted:#7A6A52; --green:#1F5C3A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);line-height:1.9;
+    font-family:"Songti SC","SimSun","Noto Serif SC",serif;-webkit-text-size-adjust:100%}
+  .page{max-width:880px;margin:0 auto;padding:44px 20px 88px;background:var(--paper2);
+    border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .back{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12.5px;
+    letter-spacing:1px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--seal)}
+  .kicker{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;
+    letter-spacing:5px;color:var(--seal);margin:18px 0 0}
+  h1{font-size:38px;letter-spacing:8px;margin:6px 0 2px;font-weight:400}
+  .sub{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;
+    letter-spacing:3.5px;color:var(--muted);margin:0 0 14px}
+  .lead{font-size:16px;color:var(--ink2);margin:12px 0 0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 24px;margin:20px 0 0;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:1px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:400}
+  figure{margin:26px 0 0}
+  figure img{width:100%;display:block;border:1px solid var(--line)}
+  figcaption{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;
+    color:var(--muted);margin-top:8px;letter-spacing:.5px}
+  .rule{height:1px;background:var(--line);margin:28px 0 0}
+  .note{font-size:14.5px;color:var(--ink2);margin:18px 0 0}
+  nav.toc{display:grid;gap:2px;margin:16px 0 0;padding:16px 18px;background:#FBF6E9;
+    border-left:3px solid var(--seal)}
+  nav.toc a{text-decoration:none;color:var(--ink2);font-size:14px;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.5px}
+  nav.toc a.l1{color:var(--ink);margin-top:8px;font-size:14.5px}
+  nav.toc a.l1:first-child{margin-top:0}
+  nav.toc a.l2{padding-left:16px;font-size:13px;color:var(--muted)}
+  nav.toc a:hover{color:var(--seal)}
+  h2.part{font-size:22px;letter-spacing:3px;margin:64px 0 10px;font-weight:400;
+    border-bottom:1px solid var(--line);padding-bottom:10px;scroll-margin-top:20px}
+  h3{font-size:17px;letter-spacing:1px;margin:34px 0 4px;font-weight:400;scroll-margin-top:20px}
+  h4{font-size:15.5px;letter-spacing:1px;margin:26px 0 4px;font-weight:400;color:var(--ink2)}
+  p{margin:12px 0;font-size:15px;text-align:justify}
+  p.li{padding-left:14px;position:relative}
+  p.li:before{content:"·";position:absolute;left:2px;color:var(--seal)}
+  p.gloss{font-size:14.5px;color:var(--ink2);background:#FBF6E9;padding:8px 14px;border-left:2px solid var(--line)}
+  p.tcap{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:var(--muted);
+    letter-spacing:.5px;margin:8px 0 0;text-align:center}
+  .tw{margin:16px 0 0;overflow-x:auto}
+  .scroll .tw{margin:16px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.7}
+  .scroll table{min-width:720px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  th{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11.5px;
+    letter-spacing:1.5px;color:var(--muted);font-weight:400;border-bottom:1px solid #C2B496}
+  tbody tr:last-child td{border-bottom:1px solid #C2B496}
+  footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:1px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  @media (min-width:720px){
+    .page{padding:56px 52px 96px}
+    h1{font-size:44px}
+    p{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a class="back" href="index.html">← 返回作品集</a>
+  <div class="kicker">设计文档 ／ 个人项目</div>
+  <h1>十三篇</h1>
+  <p class="sub">SUNZI · THIRTEEN CHAPTERS</p>
+  <p class="lead">游戏设计文档　·　《孙子兵法》十三关回合制策略解谜　·　手机横屏 H5</p>
+
+  <div class="meta">
+    <div>版本　<b>v2.0.0</b></div>
+    <div>日期　<b>2026 年 12 月</b></div>
+    <div>设计　<b>王皓莹</b></div>
+    <div>篇幅　<b>三段式 · 18 张表 · 2 张图</b></div>
+  </div>
+
+  <figure><img src="assets/gdd1.png" alt="《十三篇》标题界面"><figcaption>图 0-1　标题界面（游戏内截屏，v2.0.0）</figcaption></figure>
+
+  <div class="rule"></div>
+  <p class="note">本文档以三段式结构编写：第一部分为简要设计文档，供快速判断产品；第二部分为详细设计文档，供理解系统与实现；第三部分为游戏流程表，供排期与验收对照。附录收录参数、术语与版本记录。</p>
+
+  <nav class="toc"><a class="l1" href="#h1">第一部分　简要设计文档</a>
+    <a class="l2" href="#h1-1">1.1　名称与定位</a>
+    <a class="l2" href="#h1-2">1.2　游戏系统分析</a>
+    <a class="l2" href="#h1-3">1.3　目标玩家与分级</a>
+    <a class="l2" href="#h1-4">1.4　故事概要</a>
+    <a class="l2" href="#h1-5">1.5　玩法分析</a>
+    <a class="l2" href="#h1-6">1.6　独特卖点</a>
+    <a class="l2" href="#h1-7">1.7　竞品游戏</a>
+    <a class="l1" href="#h2">第二部分　详细设计文档</a>
+    <a class="l2" href="#h2-1">2.1　游戏基础信息</a>
+    <a class="l2" href="#h2-2">2.2　游戏总览</a>
+    <a class="l2" href="#h2-3">2.3　可玩性分析</a>
+    <a class="l2" href="#h2-4">2.4　视听风格与体验分析</a>
+    <a class="l2" href="#h2-5">2.5　角色设计</a>
+    <a class="l2" href="#h2-6">2.6　场景设计</a>
+    <a class="l2" href="#h2-7">2.7　扩展性分析与阶段计划</a>
+    <a class="l2" href="#h2-8">2.8　盈利性分析</a>
+    <a class="l1" href="#h3">第三部分　游戏流程表</a>
+    <a class="l2" href="#h3-1">3.1　十三关流程表</a>
+    <a class="l2" href="#h3-2">3.2　单关节奏拆解</a>
+    <a class="l2" href="#h3-3">3.3　难度与情绪曲线</a>
+    <a class="l1" href="#h4">附录</a>
+    <a class="l2" href="#h4-1">附录 A　数值参数表</a>
+    <a class="l2" href="#h4-2">附录 B　术语表</a>
+    <a class="l2" href="#h4-3">附录 C　版本记录</a></nav>
+
+<h2 class="part" id="h1">第一部分　简要设计文档</h2>
+
+  <h3 id="h1-1">1.1　名称与定位</h3>
+
+  <p>《十三篇》（SUNZI · THIRTEEN CHAPTERS）是一款以《孙子兵法》为题材的回合制策略解谜游戏。十三篇原文，每篇对应一个独立关卡；每一篇所论的判断，被转换为一个玩家可以按下去的具体动作。</p>
+
+  <p>产品形态为手机横屏 H5，单关用时一至三分钟，十三关连打约二十五分钟，无需安装、无需账号即可完整通关。定位上不做长线养成，也不做数值堆叠，而是在极短的时长内提供高密度的决策：每一回合都要在“买信息”与“打输出”之间分配同一份谋略点数。</p>
+
+  <p>该产品为求职作品，选取《孙子兵法》的理由有二。</p>
+
+  <p>一、个人偏好。希望用游戏的方式，让更多人接触《孙子兵法》这类经典名著。</p>
+
+  <p>二、结构适配。十三篇本身是十三组彼此独立的判断命题，天然对应十三个互不重复的关卡机制，改编空间大，且不需要虚构设定。</p>
+
+  <h3 id="h1-2">1.2　游戏系统分析</h3>
+
+  <p>游戏由四条系统线构成，四者共用一套底层数值，任何一条的调整都会改变其余三条的可行区间。</p>
+
+  <div class="tw"><table><thead><tr><th>系统线</th><th>构成</th><th>与其他系统的耦合点</th></tr></thead><tbody><tr><td>资源</td><td>谋略点数、兵力、粮草</td><td>点数同时是侦察与出击的货币；兵力跨关继承，构成单关决策的长程后果</td></tr><tr><td>信息</td><td>情报区间、侦察收益递减</td><td>侦察消耗点数，直接压缩当回合的输出机会</td></tr><tr><td>敌情</td><td>固守倍率、出战回合、援道补给</td><td>决定玩家必须调用哪一种专用动作，否则无法破局</td></tr><tr><td>成长</td><td>智、勇、仁三向被动，各上限四级</td><td>改变后续关卡的可行路线，并决定最终进入哪一种结局</td></tr></tbody></table></div>
+
+  <p>四条线交汇于一处：玩家每回合只有三点谋略点数。买确定性要花一点，打一次要花两点，于是“先算还是先打”成为贯穿十三关的同一个问题，而每一关只是换了一种方式追问它。</p>
+
+  <h3 id="h1-3">1.3　目标玩家与分级</h3>
+
+  <p>核心用户为十八至三十五岁、偏好回合制策略与解谜、对历史与兵法题材有兴趣的移动端玩家。次级用户为策略游戏的重度玩家与设计从业者，后者关注的是机制与数值的可推演性。共同特征是单次可用时长有限，愿意为一次高密度判断付出注意力，但不愿意被教程和养成拖住。</p>
+
+  <p>参照 ESRB 分级体系，本作定位为 T（青少年，十三岁以上）。判定依据为：题材涉及军事对抗，但战斗表现为抽象化的数值结算与图形反馈，不含写实暴力、血腥画面、成人内容与赌博要素。</p>
+
+  <div class="tw"><table><thead><tr><th>分级</th><th>适用年龄</th><th>典型产品</th><th>与本作的关系</th></tr></thead><tbody><tr><td>E</td><td>所有人，6+</td><td>休闲益智类</td><td>本作机制复杂度高于该级</td></tr><tr><td>E10+</td><td>10 岁以上</td><td>《我的世界》</td><td>题材与抽象程度接近，但决策难度更高</td></tr><tr><td>T</td><td>青少年，13+</td><td>《英雄联盟》《原神》</td><td>本作对标此级：策略对抗、抽象表现</td></tr><tr><td>M</td><td>成熟，17+</td><td>《反恐精英》</td><td>本作不含写实暴力，不适用</td></tr></tbody></table></div>
+
+  <p>分级仅作为面向发行与平台的沟通口径；本作当前为个人作品，未进入正式发行流程。</p>
+
+  <h3 id="h1-4">1.4　故事概要</h3>
+
+  <p>公元前五一二年前后，吴。孙武携兵法十三篇见于吴王阖闾，自此吴军西破强楚，五战入郢。游戏以此为叙事框架，玩家扮演孙武，亦可在开局选择伍子胥或范蠡，自边境前哨起兵，一篇一战，直至敌都城下。</p>
+
+  <p>十三关并非线性叙事，而是十三次处境推演：前哨试算、粮道争速、坚城破谋、隘口待形、双营出奇、三营辨虚实、山道决弃取、前线察敌态、沼泽择地、高低两营辨先后、绝地决进退、敌营借风纵火、敌都买间。每一关的开场旁白取自该篇原文的一句，结束旁白回到人物处境。</p>
+
+  <p>全篇以四种结局收束：以智取胜、以勇破敌、以仁持众，以及三者均衡的“全篇”。结局由十三关累积的成长分布决定，而非通关即得。</p>
+
+  <h3 id="h1-5">1.5　玩法分析</h3>
+
+  <p>单关流程分为五步：进入关卡读取本关编制与回合上限；侦察以收窄情报区间；出击以消耗点数与兵力；敌方回合按其意图行动；回合耗尽或一方兵力归零时判定。粮草为第二重约束，多数关卡的失败并非打不动，而是拖不起。</p>
+
+  <p>十三关各配置一种“专用动作”，其作用是改变战场结构而非直接造成伤害：形篇可按兵不动，谋攻篇可离间与断援，势篇可奇袭，虚实篇可佯攻，军争篇可委军，九变篇可围，行军篇可择地扎营，九地篇可沉舟，火攻篇可遣内应与纵火，用间篇可用间。专用动作是否使用、何时使用，构成每一关的独特解法。</p>
+
+  <div class="scroll"><div class="tw"><table><thead><tr><th>关卡</th><th>战场</th><th>专用动作</th><th>玩家要做的决定</th><th>正解路线</th><th>误解路线</th></tr></thead><tbody><tr><td>1 计</td><td>边境前哨</td><td>—</td><td>先算还是先打</td><td>先侦察</td><td>蒙头就打</td></tr><tr><td>2 作战</td><td>粮道</td><td>—</td><td>求速还是求久</td><td>压回合</td><td>拖到粮尽</td></tr><tr><td>3 谋攻</td><td>坚城</td><td>离间、断援</td><td>破谋、破交还是硬攻</td><td>两层都断</td><td>只硬攻</td></tr><tr><td>4 形</td><td>隘口</td><td>按兵不动</td><td>等还是打</td><td>等到形满</td><td>打草惊蛇</td></tr><tr><td>5 势</td><td>双营</td><td>奇袭</td><td>正奇能否同回合</td><td>同回合正奇</td><td>先奇后正</td></tr><tr><td>6 虚实</td><td>三营</td><td>佯攻</td><td>骗他去哪一边</td><td>先佯后击</td><td>不看虚实硬打</td></tr><tr><td>7 军争</td><td>山道</td><td>委军</td><td>弃粮还是硬撑</td><td>委军</td><td>守着粮车</td></tr><tr><td>8 九变</td><td>前线</td><td>围</td><td>看他态再动手</td><td>只打出战回合</td><td>每回合都打</td></tr><tr><td>9 行军</td><td>沼泽</td><td>择地扎营</td><td>站哪一块地</td><td>按需择地</td><td>不择地扎</td></tr><tr><td>10 地形</td><td>高低两营</td><td>—</td><td>先打哪一处</td><td>先攻高地</td><td>先扫原野</td></tr><tr><td>11 九地</td><td>绝地</td><td>沉舟</td><td>断不断退路</td><td>沉舟</td><td>不沉舟硬撑</td></tr><tr><td>12 火攻</td><td>敌营</td><td>遣内应、纵火</td><td>等风还是硬打</td><td>内应加等风</td><td>全程硬打</td></tr><tr><td>13 用间</td><td>敌都</td><td>用间</td><td>买不买情报</td><td>用间断援</td><td>只靠侦察</td></tr></tbody></table></div></div>
+
+  <p class="tcap">表 1-1　十三关机制矩阵</p>
+
+  <p class="gloss">【正奇】　语出《兵势篇》“以正合，以奇胜”。正兵正面接敌，奇兵侧击制胜，二者须同回合发动，分开即被各个击破。</p>
+
+  <p class="gloss">【委军】　语出《军争篇》“委军而争利则辎重捐”。谓弃辎重以换行军速度，代价是胜局余兵大幅减少。</p>
+
+  <p>矩阵的读法是横向的：每一行的“正解”与“误解”必须指向两种不同的决策，而不是同一个动作的强弱版本。若两条路线只在数值上差一档，这一关就要重做，这是十三关全部返工的主要原因。</p>
+
+  <h3 id="h1-6">1.6　独特卖点</h3>
+
+  <p>本作的卖点不在体量与美术，而在四件同类产品没有同时做到的事。</p>
+
+  <p class="li">十三关换十三种想法。每关只换一个动词：算、速、谋、待、奇、虚实、弃取、察态、择地、辨先后、决进退、借势、用间。同类产品多用随机组合拉长时长，本作靠规则本身的差异续命，不存在后十关沿用一套打法的情况。</p>
+
+  <p class="li">情报是要付出相应代价的。敌情以区间显示，侦察扣一点谋略，等于拿一次输出机会换一次确认。同类作品要么把信息全部摊开（如《陷阵之志》），要么交给随机，玩家很少体会到“花代价买确定性”的那一刻。</p>
+
+  <p class="li">输了知道输在哪。八关的误解路线胜率归零，玩家能指出自己错在没等形满、正奇分开，还是没断援；一局一两分钟，想明白即可重来。比起被随机数击败，“下次我知道怎么做”的确定感更能留住人。</p>
+
+  <p class="li">打开就能玩，一分钟看得懂。单文件 3.3 MB，无需安装与账号，第一个选择就是“先算还是先打”。同类策略游戏通常要先过教学关或组好卡组，才轮到玩家自己决定。</p>
+
+  <h3 id="h1-7">1.7　竞品游戏</h3>
+
+  <p>本作的坐标是“单局推演型策略解谜”，而非卡牌构筑或长线 SLG。下表列出四个参照对象及其与本作的关系。</p>
+
+  <div class="tw"><table><thead><tr><th>作品</th><th>相似之处</th><th>差异与本作取舍</th></tr></thead><tbody><tr><td>《杀戮尖塔》</td><td>单局推进、逐层加压、失败即重开</td><td>不做卡组构筑与随机牌池；把随机性替换为可控的情报区间，让失败可归因于判断而非抽牌</td></tr><tr><td>《陷阵之志》</td><td>棋盘推演、信息完全公开、以少胜多</td><td>反向设计：本作刻意隐藏敌情，把“获取信息”做成需要消耗谋略点数的动作，考验的是玩家是否愿意先付这一次代价</td></tr><tr><td>《王权》</td><td>极简交互、单手势决策、短时分段</td><td>交互复杂度更高，有完整的兵力、点数、粮草结算，决策后果可量化</td></tr><tr><td>国风题材策略产品</td><td>历史题材、美术风格化</td><td>本作不依赖美术与叙事驱动，取舍发生在机制层：同一套底层规则支撑十三种决策类型</td></tr></tbody></table></div>
+
+  <p class="tcap">表 1-2　竞品对照</p>
+
+  <p>与上述产品相比，本作的体量与商业化均不构成竞争关系，其价值在于用最小的实现成本，把一个完整的策略判断闭环做到底，并用可复现的数据证明它成立。</p>
+
+  <h2 class="part" id="h2">第二部分　详细设计文档</h2>
+
+  <h3 id="h2-1">2.1　游戏基础信息</h3>
+
+  <div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>名称</td><td>《十三篇》</td></tr><tr><td>类型</td><td>回合制策略解谜 / 单局推演</td></tr><tr><td>平台</td><td>手机横屏浏览器，兼容桌面浏览器</td></tr><tr><td>技术</td><td>原生 JavaScript 与 Canvas 渲染，单文件发布，无第三方框架与外部资源</td></tr><tr><td>体量</td><td>单文件 3.3 MB，含八位角色立绘、矢量场景与实时合成音效</td></tr><tr><td>版本</td><td>v2.0.0（2026 年 12 月）</td></tr><tr><td>开发</td><td>策划、规则设计、美术整合、测试与验收由本人完成，负责需求拆解、逻辑校验与迭代修正；代码由 AI 编程工具按需求生成</td></tr><tr><td>语言</td><td>简体中文</td></tr><tr><td>目标时长</td><td>单关 1 至 3 分钟，全篇约 25 分钟</td></tr></tbody></table></div>
+
+  <h3 id="h2-2">2.2　游戏总览</h3>
+
+  <p class="li">游戏分为四层：将、篇、关、结。开局选定主将，确定整局的机制偏向；其后逐篇推进，每一篇是一关；关内以回合为单位推演；十三关走完，按成长分布进入四种结局之一。</p>
+
+  <p class="li">核心循环可概括为：读敌情——分配点数——执行动作——承受反应——修正判断。循环的周期是一回合，一关约二至七个回合，一局约十三关。循环的张力来自点数的稀缺：一回合三点，侦察一点、出击两点，二者不可兼得。</p>
+
+  <p class="li">与常见策略游戏的区别在于，本作不提供“练级——变强——碾压”的正反馈，兵力跨关继承使前一关的损耗直接成为后一关的约束；玩家的成长不是数值膨胀，而是对机制的理解。</p>
+
+  <h3 id="h2-3">2.3　可玩性分析</h3>
+
+  <h4>2.3.1　单关结构与回合流程</h4>
+
+  <p>一回合内，玩家依次执行：观察敌情面板（区间与意图）、决定是否侦察、决定是否出击、选择是否使用专用动作、结束回合。敌方随后按其意图行动：固守、出战或补给。回合上限耗尽而敌未破，或我方兵力归零，即判失败。</p>
+
+  <p>这一结构刻意保持极简：没有行动力条、没有技能冷却、没有装备栏。所有策略空间压缩在“点数怎么分”这一件事上，因此新手可以在第一关理解全部规则，而后续十二关只增加新的判断类型，不增加新的界面元素。</p>
+
+  <h4>2.3.2　机制矩阵</h4>
+
+  <p>十三关的机制关系已在表 1-1 列出。此处补充设计原则：每一关必须满足三个条件——原文能落成一个动词、这个动词在数值上有独立作用、误解路线会付出可观察的代价。三者缺一，该关即判定为“换皮”，退回重做。</p>
+
+  <h4>2.3.3　数值框架</h4>
+
+  <div class="tw"><table><thead><tr><th>参数</th><th>取值</th><th>设计作用</th></tr></thead><tbody><tr><td>每回合谋略</td><td>3 点</td><td>一回合的行动预算，决定单关的取舍密度</td></tr><tr><td>侦察 / 出击</td><td>1 点 / 2 点</td><td>一回合最多出击一次，侦察与输出互斥</td></tr><tr><td>伤害波动</td><td>±25%</td><td>制造悬念，同时构成所有机制必须跨越的噪声带</td></tr><tr><td>单击上限</td><td>敌营 55%</td><td>不存在一击定胜负，避免单次随机决定关卡</td></tr><tr><td>敌固守</td><td>×0.55</td><td>必须明显低于波动下限，玩家才可能感知到固守生效</td></tr><tr><td>围</td><td>1 点 / 敌 −6 / 我 −1</td><td>破解固守的专用动作，以自身损耗换取破防</td></tr><tr><td>情报误差</td><td>±8，每次侦察 −4</td><td>侦察的边际收益递减，第二次侦察只减半</td></tr><tr><td>每关补兵 / 上限 / 保底</td><td>6 / 26 / 10</td><td>跨关继承的调节阀，保证不会因一关打崩而卡死</td></tr></tbody></table></div>
+
+  <p class="tcap">表 2-1　核心数值参数</p>
+
+  <p>补兵规则为取本关编制、上关余兵加补兵、保底十这三者中的较高值，再以二十六封顶。这一设计使“打得省”具有跨关收益，同时避免玩家因为前一关失误而在后一关无解。</p>
+
+  <h4>2.3.4　噪声带与可感知阈值</h4>
+
+  <p>这是本项目最重要的一次设计修正。初版的伤害采用 ±25% 随机波动，而部分机制的收益被设定为固定一点伤害。测试中发现：玩家无法判断这类机制是否生效，因为其收益小于一次攻击的波动区间，反馈被噪声吞没。</p>
+
+  <p>由此得出一条可执行的判定标准：任何机制的单次收益，必须大于“伤害波动幅度乘以单次伤害”所构成的噪声带宽，否则它在玩家的感知中等同于不存在。据此重新校准了固守倍率与围的收益，并把“能否被感知”写成每一关的验收项。</p>
+
+  <p>这一条标准的价值在于把“手感”从主观描述变成可计算的阈值：设计参数先过噪声带，再谈平衡。它同时解释了一个常见现象——很多策略游戏的机制看起来成立，玩家却感觉不到，原因往往不是数值太弱，而是被随机性掩盖。</p>
+
+  <h4>2.3.5　实测数据</h4>
+
+  <p>为验证每一关的正解与误解路线是否真的产生可分辨的差异，对十三关各跑两条路线、每条二十五局，共六百五十局自动模拟，记录胜局率、平均回合与胜局余兵。</p>
+
+  <p>结果如下：</p>
+
+  <figure><img src="assets/gdd2.png" alt="图 2-1　十三关胜局余兵对比（数据来源：650 局自动模拟，v2.0.0 数值）"><figcaption>图 2-1　十三关胜局余兵对比（数据来源：650 局自动模拟，v2.0.0 数值）</figcaption></figure>
+
+  <div class="scroll"><div class="tw"><table><thead><tr><th>关卡</th><th>正解路线</th><th>胜率</th><th>回合</th><th>余兵</th><th>对照路线</th><th>胜率</th><th>回合</th><th>余兵</th></tr></thead><tbody><tr><td>1 计</td><td>先侦察</td><td>25/25</td><td>2.4</td><td>12.5</td><td>蒙头就打</td><td>25/25</td><td>2.5</td><td>12.6</td></tr><tr><td>2 作战</td><td>压回合</td><td>25/25</td><td>2.8</td><td>13.3</td><td>拖到粮尽</td><td>0/25</td><td>—</td><td>—</td></tr><tr><td>3 谋攻</td><td>两层都断</td><td>25/25</td><td>2.0</td><td>23.0</td><td>只硬攻</td><td>25/25</td><td>4.0</td><td>8.5</td></tr><tr><td>4 形</td><td>等到形满</td><td>25/25</td><td>6.0</td><td>16.0</td><td>提前出手</td><td>0/25</td><td>—</td><td>—</td></tr><tr><td>5 势</td><td>正奇同回合</td><td>25/25</td><td>2.6</td><td>14.4</td><td>先奇后正</td><td>0/25</td><td>—</td><td>—</td></tr><tr><td>6 虚实</td><td>先佯攻再打空档</td><td>25/25</td><td>4.8</td><td>14.9</td><td>硬打</td><td>24/25</td><td>8.0</td><td>10.1</td></tr><tr><td>7 军争</td><td>委军</td><td>25/25</td><td>5.0</td><td>9.0</td><td>守着粮车</td><td>0/25</td><td>—</td><td>—</td></tr><tr><td>8 九变</td><td>只打出战回合</td><td>25/25</td><td>7.0</td><td>16.9</td><td>每回合都打</td><td>12/25</td><td>7.8</td><td>6.2</td></tr><tr><td>9 行军</td><td>高地扎营</td><td>25/25</td><td>4.3</td><td>7.5</td><td>不择地扎</td><td>14/25</td><td>6.3</td><td>2.1</td></tr><tr><td>10 地形</td><td>先攻高地</td><td>25/25</td><td>4.7</td><td>17.4</td><td>先扫原野</td><td>0/25</td><td>—</td><td>—</td></tr><tr><td>11 九地</td><td>沉舟</td><td>25/25</td><td>3.3</td><td>9.9</td><td>不沉舟</td><td>0/25</td><td>—</td><td>—</td></tr><tr><td>12 火攻</td><td>内应加等风</td><td>25/25</td><td>4.0</td><td>24.0</td><td>全程硬打</td><td>0/25</td><td>—</td><td>—</td></tr><tr><td>13 用间</td><td>用间断援</td><td>23/25</td><td>3.8</td><td>20.6</td><td>只靠侦察</td><td>3/25</td><td>—</td><td>—</td></tr></tbody></table></div></div>
+
+  <p class="tcap">表 2-2　十三关实测明细（每条路线 25 局）</p>
+
+  <p>数据显示，八关的误解路线胜率被压到零或接近零，其余五关保留了宽容度：计篇、谋攻篇、虚实篇、九变篇、行军篇。前者教的是“对错”，一错即死；后者教的是“代价”，硬打能过，但要多花回合、多丢兵。两类关卡交替出现，避免全程高压，也避免全程无风险。</p>
+
+  <p>表中还可见一个规律：胜局余兵与关卡定位高度相关。火攻篇正解余兵二十四，几乎满编，说明该关奖励的是“用对方法”而非“拼消耗”；军争篇正解仅剩九，说明该关本身就是一次资源交割，赢下来也必然带伤。</p>
+
+  <h4>2.3.6　三条判断标准</h4>
+
+  <p>十三关在定稿前，每一关都用同一组问题复核：</p>
+
+  <p>其一，原文能否落成一个动词；</p>
+
+  <p>其二，这个动词的收益能否跨过噪声带；</p>
+
+  <p>其三，误解路线是否有明确的、可观察的代价。三条全部通过才进入实装，任一不通过则退回设计。</p>
+
+  <h3 id="h2-4">2.4　视听风格与体验分析</h3>
+
+  <p class="li">视觉上取宋代山水的留白与层次：米色宣纸为底，水墨远山作背景，标题采用书法字，界面以细线与暗红点缀，不用高饱和色块。场景不做写实，而以矢量图形勾勒地形轮廓，保证在任何分辨率下都清晰，也把美术成本控制在独立开发可承受的范围内。</p>
+
+  <p class="li">角色为八位立绘，直接内嵌于文件，不依赖外部图片请求。人物造型走工笔淡彩，表情克制，与游戏的克制语气一致；立绘在对话与结算两处出现，不做实时动画。</p>
+
+  <p class="li">听觉上取消配音，仅保留环境音与打击音，二者均以浏览器音频接口实时合成，不加载音频文件。这一取舍既压缩了体积，也避免了一个独立开发者最难做好的部分：配音的语气与人物设定不符时，反而破坏沉浸。</p>
+
+  <div class="tw"><table><thead><tr><th>维度</th><th>方案</th><th>理由</th></tr></thead><tbody><tr><td>底色与背景</td><td>米色宣纸 + 水墨远山</td><td>低成本建立国风识别度，且不干扰文字阅读</td></tr><tr><td>文字</td><td>宋体为主，标题书法体</td><td>正文保证可读，标题承担风格</td></tr><tr><td>角色</td><td>八位立绘，工笔淡彩，静态</td><td>不做骨骼动画，避免半成品感</td></tr><tr><td>场景</td><td>矢量地形轮廓，三层景深</td><td>任意分辨率清晰，文件体积可控</td></tr><tr><td>音效</td><td>实时合成，无配音</td><td>压缩体积，规避配音与人物设定错位</td></tr><tr><td>界面</td><td>左信息、中战场、右行动三段式</td><td>手机横屏单手可及，信息与操作分区</td></tr></tbody></table></div>
+
+  <p class="tcap">表 2-3　视听方案与取舍</p>
+
+  <p class="li">体验目标为三项硬指标：单关一至三分钟、一次决策的反馈延迟低于三百毫秒、失败后可立即重开且不需要重新读规则。三项指标在每一轮试玩中实测，未达标即调整节奏或界面。</p>
+
+  <h3 id="h2-5">2.5　角色设计</h3>
+
+  <p>三个可选主将不是数值强弱之分，而是三种解法。同一关换将，最优路线会变，这是叙事与机制共用一套数值的地方。</p>
+
+  <div class="tw"><table><thead><tr><th>角色</th><th>性格底色</th><th>机制差异</th><th>带来的玩法</th></tr></thead><tbody><tr><td>孙武</td><td>审慎，以算为先，重庙算</td><td>每关首次侦察免费</td><td>信息流：以更低成本获取确定性，适合需要精确判断的关卡</td></tr><tr><td>伍子胥</td><td>刚烈，以力破巧，重决断</td><td>初始兵力加二，伤害加二</td><td>正面流：不必绕开坚城，直接在最短回合内打穿</td></tr><tr><td>范蠡</td><td>隐忍，知进退，重时机</td><td>每关补兵加二</td><td>持久流：承受更长回合，适合以消耗换结果的关卡</td></tr></tbody></table></div>
+
+  <p class="tcap">表 2-4　三名主将的机制分工</p>
+
+  <p>成长系统为每关结束后的三选一被动，各上限四级：智使情报误差永久减二，勇使伤害永久加一，仁使此后每关补兵加一。三者不是三条独立路线，而是三种被动叠加，累积到一定程度决定最终结局。</p>
+
+  <div class="tw"><table><thead><tr><th>成长</th><th>效果</th><th>上限</th><th>倾向的解法</th></tr></thead><tbody><tr><td>智</td><td>情报误差永久 −2</td><td>4 级</td><td>用信息换确定性，少打多算</td></tr><tr><td>勇</td><td>伤害永久 +1</td><td>4 级</td><td>用输出换回合，正面突破</td></tr><tr><td>仁</td><td>此后每关补兵 +1</td><td>4 级</td><td>用续航换容错，打持久战</td></tr></tbody></table></div>
+
+  <p class="tcap">表 2-5　三向成长</p>
+
+  <p>四种结局分别为：以智取胜、以勇破敌、以仁持众、全篇（三者均衡）。结局不改变关卡内容，只改变收束的旁白与画面，目的在于让玩家对十三关的取舍方式有一次回望。</p>
+
+  <h3 id="h2-6">2.6　场景设计</h3>
+
+  <p>世界观设定于春秋末期吴楚争衡之际，十三篇对应十三处战场，由边境向腹地层层推进。场景不做地理写实，而以地形特征承担机制功能：隘口对应“待”，双营对应“奇”，沼泽对应“择地”，绝地对应“决进退”。</p>
+
+  <div class="tw"><table><thead><tr><th>篇章</th><th>战场</th><th>场景特征</th><th>机制映射</th></tr></thead><tbody><tr><td>计</td><td>边境前哨</td><td>旷野疏林，敌营可见</td><td>情报为区间，先算后打</td></tr><tr><td>作战</td><td>粮道</td><td>狭长谷道，粮车居中</td><td>粮草为硬约束，求速</td></tr><tr><td>谋攻</td><td>坚城</td><td>城墙双层，援道在侧</td><td>破谋与破交的双层结构</td></tr><tr><td>形</td><td>隘口</td><td>一夫当关，我军在外</td><td>等待积累形，早攻即败</td></tr><tr><td>势</td><td>双营</td><td>两营相距一回合</td><td>正奇必须同回合</td></tr><tr><td>虚实</td><td>三营</td><td>三处兵力虚实不明</td><td>佯攻制造空档</td></tr><tr><td>军争</td><td>山道</td><td>粮车阻道，敌军在后</td><td>委军弃粮换取速度</td></tr><tr><td>九变</td><td>前线</td><td>地形开阔，敌态浮动</td><td>按敌态决定出手回合</td></tr><tr><td>行军</td><td>沼泽</td><td>高地、近水、林中三条路</td><td>择地扎营，代价各异</td></tr><tr><td>地形</td><td>高低两营</td><td>高地在望，原野在前</td><td>先后顺序决定补给速度</td></tr><tr><td>九地</td><td>绝地</td><td>背后断崖，无退路</td><td>沉舟换时间窗</td></tr><tr><td>火攻</td><td>敌营</td><td>营寨连片，风向可待</td><td>内应加等风，一次成势</td></tr><tr><td>用间</td><td>敌都</td><td>城内有援道与耳目</td><td>买情报，断援道</td></tr></tbody></table></div>
+
+  <p class="tcap">表 2-6　十三处战场与机制映射</p>
+
+  <p>美术参考取自宋代山水长卷的构图方式：近景以线勾勒，中景以墨染，远景留白。这一结构恰好对应游戏的界面分层——近景是可操作单位，中景是战场态势，远景是叙事氛围。</p>
+
+  <h3 id="h2-7">2.7　扩展性分析与阶段计划</h3>
+
+  <p>关卡以配置数据驱动，十三关的回合上限、编制兵力、粮草与专用动作参数均独立存放，新增一关只需增加一份配置与一个专用动作，不需要改动核心循环。这是后续内容扩展的前提。</p>
+
+  <p>已完成的部分为 v1.0 至 v2.0.0 的迭代，共八轮完整试玩与三次返工，返工原因分别为：关卡存在可被计算出的唯一解、机制收益低于噪声带、文本与机制不同构。</p>
+
+  <div class="tw"><table><thead><tr><th>阶段</th><th>目标</th><th>内容</th><th>状态</th></tr></thead><tbody><tr><td>v1.0</td><td>跑通循环</td><td>两动作原型，十三关数值副本</td><td>已完成</td></tr><tr><td>v1.x</td><td>一篇一动词</td><td>逐篇重设机制，三次返工</td><td>已完成</td></tr><tr><td>v2.0.0</td><td>可被验证</td><td>八轮试玩、650 局模拟、动画与旁白补齐</td><td>已完成</td></tr><tr><td>M1</td><td>内容扩展</td><td>新增六篇番外与三层难度</td><td>规划中</td></tr><tr><td>M2</td><td>平台化</td><td>移动端打包、存档同步</td><td>规划中</td></tr><tr><td>M3</td><td>社交与运营</td><td>战绩卡、每日一题</td><td>规划中</td></tr><tr><td>M4</td><td>本地化</td><td>英文与日文版本</td><td>规划中</td></tr></tbody></table></div>
+
+  <p class="tcap">表 2-7　版本阶段计划</p>
+
+  <h3 id="h2-8">2.8　盈利性分析</h3>
+
+  <p>当前为免费原型，用于作品展示与玩法验证，不设任何付费点，未接入支付渠道，也未产生任何收入；本节依设计文档惯例说明产品的商业化可能性，属规划推演，并非已实现的收费功能。就产品属性而言，其商业化潜力来自三处：极低的边际成本、适配短时段的单局结构，以及可被教育与企业培训场景复用的题材。</p>
+
+  <div class="tw"><table><thead><tr><th>模式</th><th>定价设想</th><th>适用场景</th><th>风险</th></tr></thead><tbody><tr><td>买断</td><td>18 至 30 元</td><td>移动端与 PC 平台单机发行</td><td>内容体量需先扩充至可支撑的时长</td></tr><tr><td>内购</td><td>去广告 6 元、篇章包 12 元</td><td>免费下载加内容解锁</td><td>单局型产品做内购易损伤节奏</td></tr><tr><td>企业授权</td><td>按项目议价</td><td>兵法与决策培训、文旅互动装置</td><td>需配套的讲解与定制能力</td></tr></tbody></table></div>
+
+  <p class="tcap">表 2-8　商业化路径</p>
+
+  <p>成本结构上，独立开发的主要投入为美术与本地化，策划、规则与验收由一人承担，代码由 AI 工具生成，故边际成本接近于零。基于此，本作的合理策略是先以免费原型积累口碑与数据，再以买断形式发行扩充版，而非在原型阶段引入内购。</p>
+
+  <h2 class="part" id="h3">第三部分　游戏流程表</h2>
+
+  <h3 id="h3-1">3.1　十三关流程表</h3>
+
+  <p>流程表按关卡列出玩家目标、设计目标与节奏参数，作为排期、验收与后续调整的对照依据。</p>
+
+  <div class="scroll"><div class="tw"><table><thead><tr><th>关</th><th>玩家目标</th><th>设计目标</th><th>回合上限</th><th>编制兵力</th><th>预计时长</th><th>节奏</th></tr></thead><tbody><tr><td>1 计</td><td>学会先算后打</td><td>建立“情报是区间”的认知</td><td>8</td><td>16</td><td>1 分钟</td><td>教学</td></tr><tr><td>2 作战</td><td>在粮尽前结束战斗</td><td>引入时间压力</td><td>5</td><td>18</td><td>1.5 分钟</td><td>加压</td></tr><tr><td>3 谋攻</td><td>选择破谋或破交</td><td>建立“上策与下策”的代价差</td><td>10</td><td>23</td><td>1.5 分钟</td><td>舒展</td></tr><tr><td>4 形</td><td>忍住不打，等到形满</td><td>让“不动”成为正解</td><td>8</td><td>20</td><td>2.5 分钟</td><td>静默</td></tr><tr><td>5 势</td><td>正奇同回合出手</td><td>理解组合动作的时序</td><td>10</td><td>20</td><td>1.5 分钟</td><td>紧张</td></tr><tr><td>6 虚实</td><td>用佯攻制造空档</td><td>识别虚假信息</td><td>12</td><td>22</td><td>2 分钟</td><td>迷惑</td></tr><tr><td>7 军争</td><td>弃粮换速度</td><td>理解资源交割</td><td>7</td><td>18</td><td>2 分钟</td><td>取舍</td></tr><tr><td>8 九变</td><td>按敌态决定出手</td><td>引入敌情状态机</td><td>10</td><td>24</td><td>3 分钟</td><td>观望</td></tr><tr><td>9 行军</td><td>择地扎营</td><td>多解并存，代价不同</td><td>9</td><td>20</td><td>2 分钟</td><td>权衡</td></tr><tr><td>10 地形</td><td>先攻高地</td><td>顺序惩罚</td><td>5</td><td>24</td><td>2 分钟</td><td>决断</td></tr><tr><td>11 九地</td><td>沉舟断退路</td><td>以自损换时间窗</td><td>4</td><td>26</td><td>1.5 分钟</td><td>决绝</td></tr><tr><td>12 火攻</td><td>内应加等风</td><td>一次成势的窗口期</td><td>7</td><td>24</td><td>2 分钟</td><td>蓄势</td></tr><tr><td>13 用间</td><td>买情报并断援</td><td>信息即胜负手</td><td>4</td><td>26</td><td>2 分钟</td><td>收束</td></tr></tbody></table></div></div>
+
+  <p class="tcap">表 3-1　十三关流程表</p>
+
+  <h3 id="h3-2">3.2　单关节奏拆解</h3>
+
+  <p>以谋攻篇为例，正解在两个回合内完成：先破其谋，再绝其交，两层俱断则守军自溃。其节奏可拆为“试探—加压—推进—收束”四段，动作级拆解如下。</p>
+
+  <div class="tw"><table><thead><tr><th>回合</th><th>玩家动作</th><th>敌方反应</th><th>信息变化</th><th>情绪</th></tr></thead><tbody><tr><td>1</td><td>侦察援道</td><td>固守，不出战</td><td>援道位置确定</td><td>试探</td></tr><tr><td>1</td><td>离间守将（2 点）</td><td>不敢再死守</td><td>守军 26→18，计已破</td><td>加压</td></tr><tr><td>2</td><td>断援（2 点，出粮 3）</td><td>援军失期</td><td>守军 18→10</td><td>推进</td></tr><tr><td>2</td><td>谋交俱断，守军自溃</td><td>军心已散</td><td>守军 −10，城破</td><td>收束</td></tr></tbody></table></div>
+
+  <p class="tcap">表 3-2　谋攻篇回合节奏</p>
+
+  <p>该关节奏的关键在于第二回合：离间与断援必须按序执行，先破其谋，再绝其交。顺序颠倒会使援军按第四回合抵达，原本两个回合的解法被拉长到四回合以上，且每回合硬攻都要折损三兵。这一设计使“破谋”与“破交”不是两个独立动作，而是一条有先后次序的链。</p>
+
+  <h3 id="h3-3">3.3　难度与情绪曲线</h3>
+
+  <p class="li">全局节奏分三段。前三关为教学段，规则逐条给出，误解路线同样可以通过，玩家建立的是操作习惯；第四至九关为加压段，误解路线开始归零或大幅降胜，玩家建立的是判断标准；第十至十三关为收束段，回合上限压缩到四至七回合，容错极低，玩家必须以已掌握的全部机制完成连续决断。</p>
+
+  <p class="li">情绪曲线与难度并非同步上升：第四关形篇刻意做成“静默”，第七关军争篇做成“交割”，第十一关九地篇做成“决绝”，三处节奏反差明显的节点穿插在舒展关卡之间，用以制造呼吸感。十三关连续通关的整体体验约为二十五分钟，中途不打断玩家，以保证单局的完整性。</p>
+
+  <h2 class="part" id="h4">附录</h2>
+
+  <h3 id="h4-1">附录 A　数值参数表</h3>
+
+  <div class="tw"><table><thead><tr><th>参数</th><th>取值</th><th>作用</th></tr></thead><tbody><tr><td>每回合谋略</td><td>3 点</td><td>行动预算</td></tr><tr><td>侦察 / 出击</td><td>1 / 2 点</td><td>一回合最多出击一次</td></tr><tr><td>伤害波动</td><td>±25%</td><td>噪声带来源</td></tr><tr><td>单击上限</td><td>敌营 55%</td><td>避免一击定胜负</td></tr><tr><td>敌固守</td><td>×0.55</td><td>破防阈值</td></tr><tr><td>围</td><td>1 点 / 敌 −6 / 我 −1</td><td>破解固守</td></tr><tr><td>情报误差</td><td>±8，每次侦察 −4</td><td>侦察收益递减</td></tr><tr><td>每关补兵 / 上限 / 保底</td><td>6 / 26 / 10</td><td>跨关继承调节</td></tr><tr><td>成长上限</td><td>智、勇、仁各 4 级</td><td>结局判定依据</td></tr></tbody></table></div>
+
+  <h3 id="h4-2">附录 B　术语表</h3>
+
+  <div class="tw"><table><thead><tr><th>术语</th><th>含义</th></tr></thead><tbody><tr><td>谋略点</td><td>每回合可用行动预算，侦察与出击共用</td></tr><tr><td>情报区间</td><td>敌情的显示范围，非确定数值，经侦察收窄</td></tr><tr><td>噪声带</td><td>因伤害波动形成的、低于该幅度即无法被感知的收益区间</td></tr><tr><td>可感知阈值</td><td>机制单次收益必须超过的最小值，等于波动幅度乘单次伤害</td></tr><tr><td>固守</td><td>敌方不出战时的防御倍率，需专用动作破解</td></tr><tr><td>委军</td><td>弃置粮车以换取行军速度的动作</td></tr><tr><td>沉舟</td><td>断绝退路、以自损换取更短时间窗的动作</td></tr><tr><td>用间</td><td>以点数购买情报并切断敌方援道的动作</td></tr></tbody></table></div>
+
+  <h3 id="h4-3">附录 C　版本记录</h3>
+
+  <div class="tw"><table><thead><tr><th>版本</th><th>主要变更</th></tr></thead><tbody><tr><td>v1.0</td><td>两动作原型，十三关为同一机制的数值副本，跑通核心循环</td></tr><tr><td>v1.3</td><td>逐篇重设机制，引入专用动作</td></tr><tr><td>v1.5</td><td>成长系统与四种结局接入</td></tr><tr><td>v1.8</td><td>按噪声带重设机制收益</td></tr><tr><td>v2.0.0</td><td>八轮试玩与 650 局模拟，补齐动画与旁白，定稿发布</td></tr></tbody></table></div>
+
+  <footer>
+    王皓莹 · 2026　｜　<a href="shisanpian.html">项目详解</a>　·　<a href="index.html">作品集</a>
+  </footer>
+
+</div>
+</body>
+</html>
