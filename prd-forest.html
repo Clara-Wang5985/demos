@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>森灵小队 · 产品需求文档（PRD）· 王皓莹</title>
+<meta name="description" content="《森灵小队》亲子自然探索打卡小程序产品需求文档：文档说明、背景与问题、用户与场景、方案总览、功能需求、数据与度量、非功能需求、迭代规划、风险与待验证。">
+<style>
+  :root{
+    --ink:#221B13; --ink2:#4A3E2E; --paper:#F7F1E3; --paper2:#FFFDF7; --line:#D8CBB0;
+    --seal:#1F5C3A; --muted:#7A6A52; --green:#1F5C3A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);line-height:1.9;
+    font-family:"Songti SC","SimSun","Noto Serif SC",serif;-webkit-text-size-adjust:100%}
+  .page{max-width:880px;margin:0 auto;padding:44px 20px 88px;background:var(--paper2);
+    border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .back{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12.5px;
+    letter-spacing:1px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--seal)}
+  .kicker{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;
+    letter-spacing:5px;color:var(--seal);margin:18px 0 0}
+  h1{font-size:38px;letter-spacing:6px;margin:6px 0 2px;font-weight:400}
+  .sub{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;
+    letter-spacing:3.5px;color:var(--muted);margin:0 0 14px}
+  .lead{font-size:16px;color:var(--ink2);margin:12px 0 0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 24px;margin:20px 0 0;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:1px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:400}
+  .rule{height:1px;background:var(--line);margin:28px 0 0}
+  .note{font-size:14.5px;color:var(--ink2);margin:18px 0 0}
+  nav.toc{display:grid;gap:2px;margin:16px 0 0;padding:16px 18px;background:#F4F7EF;
+    border-left:3px solid var(--seal)}
+  nav.toc a{text-decoration:none;color:var(--ink2);font-size:14px;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.5px}
+  nav.toc a.l1{color:var(--ink);margin-top:8px;font-size:14.5px}
+  nav.toc a.l1:first-child{margin-top:0}
+  nav.toc a.l2{padding-left:16px;font-size:13px;color:var(--muted)}
+  nav.toc a:hover{color:var(--seal)}
+  h2.part{font-size:22px;letter-spacing:3px;margin:56px 0 10px;font-weight:400;
+    border-bottom:1px solid var(--line);padding-bottom:10px;scroll-margin-top:20px}
+  h3{font-size:17px;letter-spacing:1px;margin:32px 0 4px;font-weight:400;scroll-margin-top:20px}
+  p{margin:12px 0;font-size:15px;text-align:justify}
+  p.li{padding-left:14px;position:relative}
+  p.li:before{content:"·";position:absolute;left:2px;color:var(--seal)}
+  p.gloss{font-size:14.5px;color:var(--ink2);background:#F4F7EF;padding:10px 16px;border-left:2px solid var(--seal)}
+  p.tcap{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:var(--muted);
+    letter-spacing:.5px;margin:8px 0 0;text-align:center}
+  .tw{margin:16px 0 0;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.7}
+  th,td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  th{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11.5px;
+    letter-spacing:1.5px;color:var(--muted);font-weight:400;border-bottom:1px solid #C2B496}
+  tbody tr:last-child td{border-bottom:1px solid #C2B496}
+  footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:1px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--seal)}
+  @media (min-width:720px){
+    .page{padding:56px 52px 96px}
+    h1{font-size:44px}
+    p{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a class="back" href="index.html">← 返回作品集</a>
+  <div class="kicker">产品需求文档 ／ 个人项目</div>
+  <h1>森灵小队</h1>
+  <p class="sub">FOREST SQUAD · PRODUCT REQUIREMENTS DOCUMENT</p>
+  <p class="lead">亲子自然探索打卡小程序　·　配套阜新市人民公园儿童友好改造方案</p>
+
+  <div class="meta">
+    <div>版本　<b>V1.0</b></div>
+    <div>日期　<b>2026 年 11 月</b></div>
+    <div>撰写　<b>王皓莹</b></div>
+    <div>篇幅　<b>9 章 · 18 张表</b></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <p class="gloss">项目性质：本文档为毕业设计作品，处于方案阶段。产品未交付任何使用方，园区管理方与运营方均未参与需求提出与确认；文中出现的分区、角色、指标与数据采集方案均为设计推演，未进入真实运营，也没有真实用户数据。</p>
+
+  <nav class="toc">
+    <a class="l1" href="#s1">1　文档说明</a>
+    <a class="l1" href="#s2">2　背景与问题</a>
+    <a class="l2" href="#s2-1">2.1　项目背景</a>
+    <a class="l2" href="#s2-2">2.2　问题定义</a>
+    <a class="l2" href="#s2-3">2.3　产品目标</a>
+    <a class="l2" href="#s2-4">2.4　成功指标</a>
+    <a class="l2" href="#s2-5">2.5　本期范围</a>
+    <a class="l1" href="#s3">3　用户与使用场景</a>
+    <a class="l2" href="#s3-1">3.1　目标用户</a>
+    <a class="l2" href="#s3-2">3.2　核心场景</a>
+    <a class="l1" href="#s4">4　方案总览</a>
+    <a class="l2" href="#s4-1">4.1　产品结构</a>
+    <a class="l2" href="#s4-2">4.2　核心流程</a>
+    <a class="l2" href="#s4-3">4.3　设计原则</a>
+    <a class="l1" href="#s5">5　功能需求</a>
+    <a class="l2" href="#s5-1">5.1　首页</a>
+    <a class="l2" href="#s5-2">5.2　打卡集章</a>
+    <a class="l2" href="#s5-3">5.3　森灵日记</a>
+    <a class="l2" href="#s5-4">5.4　等级与徽章</a>
+    <a class="l2" href="#s5-5">5.5　状态与异常</a>
+    <a class="l1" href="#s6">6　数据与度量</a>
+    <a class="l1" href="#s7">7　非功能需求</a>
+    <a class="l1" href="#s8">8　迭代规划</a>
+    <a class="l1" href="#s9">9　风险与待验证</a>
+  </nav>
+
+  <h2 class="part" id="s1">1　文档说明</h2>
+
+  <p>本文档描述「森灵小队」小程序 V1.0 的产品范围、功能规则、页面结构与度量方式，作为设计、开发与验收的共同依据。文中出现的数值阈值分两类：一类来自程序现有实现，可直接核对；一类是原型阶段设定的验证目标，标注为设计假设，需在真实投放后实测修正。</p>
+
+  <div class="tw"><table><thead><tr><th style="width:30%">项目</th><th>内容</th></tr></thead><tbody>
+  <tr><td>产品名称</td><td>森灵小队（配套阜新市人民公园亲子化改造方案）</td></tr>
+  <tr><td>产品形态</td><td>微信原生小程序，纯前端实现，数据存于本地存储</td></tr>
+  <tr><td>当前版本</td><td>V1.0（可在微信开发者工具中完整运行）</td></tr>
+  <tr><td>本文档适用范围</td><td>功能设计、交互规则、数据采集与版本迭代规划</td></tr>
+  <tr><td>配套内容</td><td>「径络探秘·绿叶仙踪」公园改造方案、6 个 IP 角色设定、线下森林日志手账</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 1　文档基本信息</p>
+
+  <h2 class="part" id="s2">2　背景与问题</h2>
+
+  <h3 id="s2-1">2.1　项目背景</h3>
+  <p>阜新市人民公园亲子化改造方案将园区划分为入口广场、全龄儿童探索区、涂鸦展廊、智能健身娱乐区、观赏露营区、幼龄儿童娱乐区、休息区共 7 个功能分区，并为改造配套设计了「森灵小队」6 个原创 IP 角色。线下部分的引导依赖导览牌与实体手账，缺少把分区、角色与游园行为串起来的线上载体。</p>
+
+  <h3 id="s2-2">2.2　问题定义</h3>
+  <p>亲子游园存在三个具体问题，本文档的设计决策均围绕这三条展开。</p>
+  <p class="li">游园缺目标：儿童进入园区后动线随机，7 个分区之间没有形成有先后关系的任务序列，家长也难以说明「今天要玩完哪些」。</p>
+  <p class="li">科普缺动机：分区介绍目前以静态展牌承载，儿童缺少主动阅读的理由，家长在陪同过程中也缺少可一起完成的事情。</p>
+  <p class="li">体验无沉淀：游园结束后除照片外没有留存物，家庭与园区之间缺少二次连接，IP 也只停留在物料层面。</p>
+
+  <h3 id="s2-3">2.3　产品目标</h3>
+  <p>以「集章」为主线，把 7 个分区组织成一条可完成的探索任务；以「日记」承接游园过程中的观察记录；以「海报」把结果转化为可分享的内容。三件事分别对应上述三个问题：集章解决目标缺失，日记解决科普动机，海报解决沉淀与传播。</p>
+
+  <h3 id="s2-4">2.4　成功指标</h3>
+  <p>V1.0 为原型阶段，尚无真实投放数据。下表指标用于定义「什么算成功」，目标值为设计假设，投放后以实测值替换。</p>
+  <div class="tw"><table><thead><tr><th>指标</th><th>计算口径</th><th>目标值</th><th>对应问题</th></tr></thead><tbody>
+  <tr><td>集章完成率</td><td>当日进入且集满 3 枚及以上印章的用户数 ÷ 当日进入用户数</td><td>≥60%（假设）</td><td>游园缺目标</td></tr>
+  <tr><td>日记转化率</td><td>完成 1 篇及以上日记的用户数 ÷ 完成 1 次及以上打卡的用户数</td><td>≥25%（假设）</td><td>科普缺动机</td></tr>
+  <tr><td>海报分享率</td><td>生成并保存海报的用户数 ÷ 集满 7 枚印章的用户数</td><td>≥40%（假设）</td><td>体验无沉淀</td></tr>
+  <tr><td>分区触达均衡度</td><td>7 个分区打卡次数的最小值 ÷ 最大值</td><td>≥0.5（假设）</td><td>动线是否被集章拉动</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 2　核心指标与口径</p>
+
+  <h3 id="s2-5">2.5　本期范围</h3>
+  <p>V1.0 聚焦「打卡集章—观察记录—成就反馈」的最小闭环，功能边界如下表。范围之外的需求不在本期讨论，避免原型阶段承担过重的系统建设。</p>
+  <div class="tw"><table><thead><tr><th style="width:16%">类别</th><th>内容</th></tr></thead><tbody>
+  <tr><td>本期实现</td><td>7 分区打卡集章、分区详情与一键导航、森灵日记、4 级等级与 8 枚徽章、成就海报</td></tr>
+  <tr><td>本期不做</td><td>账号与登录、后端与数据看板、社交互动、积分兑换、地理围栏校验</td></tr>
+  <tr><td>后续承接</td><td>见第 8 章迭代规划</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 3　V1.0 范围界定</p>
+
+  <h2 class="part" id="s3">3　用户与使用场景</h2>
+
+  <h3 id="s3-1">3.1　目标用户</h3>
+  <p>产品有三个直接相关方：实际操作的家长、实际体验的儿童、以及掌握线下资源的园区运营方。三者的诉求并不一致，设计上以家长的操作为入口，以儿童的反馈为落点。这三个角色由设计推演得出，未经真实访谈验证，不代表任何实际机构的立场；保留运营方视角，是为了说明产品若真要落地，管理侧需要什么。</p>
+  <div class="tw"><table><thead><tr><th>角色</th><th>典型特征</th><th>核心诉求</th><th>使用阻碍</th></tr></thead><tbody>
+  <tr><td>儿童（4—10 岁）</td><td>识字量有限，注意力持续时间短，对即时反馈敏感</td><td>想玩、想有明确的进度与奖励</td><td>读不懂长文案，等待耐心不足</td></tr>
+  <tr><td>陪同家长（28—45 岁）</td><td>手机的实际操作者，游园时站立或行走</td><td>希望孩子有目的地玩，自己也能参与</td><td>不愿注册、不愿下载额外应用</td></tr>
+  <tr><td>园区运营方</td><td>负责分区运营与活动组织</td><td>了解各分区热度，引导人流分散</td><td>缺少低成本的数据工具</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 4　角色与诉求</p>
+
+  <h3 id="s3-2">3.2　核心场景</h3>
+  <div class="tw"><table><thead><tr><th>阶段</th><th>用户行为</th><th>产品承接</th></tr></thead><tbody>
+  <tr><td>游园前</td><td>在家或入园前打开小程序，确认园区有哪些可玩的地方</td><td>首页展示 7 个分区与集章进度，作为游园预告</td></tr>
+  <tr><td>游园中</td><td>在某分区停留，查看介绍，判断下一个去哪</td><td>分区详情与一键导航，打卡后立即反馈印章</td></tr>
+  <tr><td>游园后</td><td>回看今天走过的分区，记录观察，发给家长或朋友看</td><td>日记列表与成就海报，支撑回看与分享</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 5　分阶段场景</p>
+
+  <h2 class="part" id="s4">4　方案总览</h2>
+
+  <h3 id="s4-1">4.1　产品结构</h3>
+  <p>产品为四页结构，底部 tabBar 常驻，四个一级页面分别是首页、打卡集章、森灵日记、我的。首页承担导览与进度，打卡页承担核心任务，日记页承担内容沉淀，我的页面承担成就反馈。</p>
+  <div class="tw"><table><thead><tr><th>页面</th><th>路径</th><th>主要职责</th></tr></thead><tbody>
+  <tr><td>首页</td><td>pages/index/index</td><td>分区导览、集章进度、IP 角色介绍、三个功能入口</td></tr>
+  <tr><td>打卡集章</td><td>pages/checkin/checkin</td><td>7 个打卡点的详情、导航与盖章动作，全收集彩蛋</td></tr>
+  <tr><td>森灵日记</td><td>pages/diary/diary</td><td>观察记录的新增与浏览</td></tr>
+  <tr><td>我的</td><td>pages/mine/mine</td><td>等级、徽章、印章墙、成就海报</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 6　页面结构</p>
+
+  <h3 id="s4-2">4.2　核心流程</h3>
+  <p>主流程为一条直线：进入首页查看进度，选择未解锁的分区，查看分区详情或直接导航，到达现场点击打卡，获得印章反馈，集满 7 枚触发全收集彩蛋，随后可写日记、生成海报。流程中没有分支判断，也不需要用户理解额外概念，这是面向儿童场景的必要约束。</p>
+
+  <h3 id="s4-3">4.3　设计原则</h3>
+  <p class="li">一区一目标：7 个分区对应 7 枚印章，任务颗粒度与线下场地一一对应，避免出现无法在线下完成的虚拟任务。</p>
+  <p class="li">IP 全程在场：6 个角色按职责分配到分区，打卡时由该分区的角色完成盖章，让 IP 从物料进入交互。</p>
+  <p class="li">零门槛进入：不设注册与登录，不依赖网络请求，打开即可用，贴合游园时碎片化、单手操作的使用状态。</p>
+
+  <h2 class="part" id="s5">5　功能需求</h2>
+
+  <h3 id="s5-1">5.1　首页</h3>
+  <div class="tw"><table><thead><tr><th style="width:10%">编号</th><th style="width:20%">功能</th><th>规则说明</th><th style="width:8%">优先级</th></tr></thead><tbody>
+  <tr><td>F1-1</td><td>分区导览</td><td>列出 7 个分区，每项含图标、名称与一句话描述，顺序按实地游园动线排列</td><td>P0</td></tr>
+  <tr><td>F1-2</td><td>进度展示</td><td>展示已集印章数与总数，并给出进度条</td><td>P0</td></tr>
+  <tr><td>F1-3</td><td>IP 角色卡</td><td>展示 6 个角色的名称与职责，点击弹出角色设定（外观灵感、驻守区域、行为特征）</td><td>P1</td></tr>
+  <tr><td>F1-4</td><td>功能入口</td><td>三个入口分别进入打卡集章、森灵日记、我的</td><td>P0</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 7　首页功能需求</p>
+
+  <h3 id="s5-2">5.2　打卡集章</h3>
+  <p>打卡是本产品的核心动作。为避免线上任务与线下场地脱节，每个打卡点均绑定真实分区、真实坐标与归属角色，数据如下。</p>
+  <div class="tw"><table><thead><tr><th style="width:8%">序号</th><th>分区</th><th>归属角色</th><th>印章</th><th>线下承载</th></tr></thead><tbody>
+  <tr><td>1</td><td>入口广场</td><td>树灵狐 Arden</td><td>入口章</td><td>IP 雕塑与入口景观，探险起点</td></tr>
+  <tr><td>2</td><td>全龄儿童探索区</td><td>根系熊 Buster</td><td>勇气章</td><td>组合滑梯、攀爬与拓展游戏区</td></tr>
+  <tr><td>3</td><td>涂鸦展廊</td><td>落叶雀 Avery</td><td>创意章</td><td>巨幅涂鸦墙与自然科普展牌</td></tr>
+  <tr><td>4</td><td>智能健身娱乐区</td><td>萤火蜂 Lulu</td><td>活力章</td><td>1.8 公里智能步道与太阳能健身器材</td></tr>
+  <tr><td>5</td><td>观赏露营区</td><td>苔藓蛙 Momo</td><td>自然章</td><td>花卉观赏区与人工湖景观带</td></tr>
+  <tr><td>6</td><td>幼龄儿童娱乐区</td><td>光合兔 Phoebe</td><td>童趣章</td><td>沙坑、童话主题小屋与低龄设施</td></tr>
+  <tr><td>7</td><td>休息区</td><td>树灵狐 Arden</td><td>圆满章</td><td>临水廊架与茶室，家长休憩空间</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 8　7 个打卡点与角色分配</p>
+  <div class="tw"><table><thead><tr><th style="width:10%">编号</th><th style="width:18%">功能</th><th>规则说明</th><th style="width:8%">优先级</th></tr></thead><tbody>
+  <tr><td>F2-1</td><td>打卡点列表</td><td>展示 7 个打卡点的名称与状态，已打卡与未打卡在视觉上可区分</td><td>P0</td></tr>
+  <tr><td>F2-2</td><td>分区详情</td><td>点击分区弹出详情，含分区介绍、对应角色、线下位置说明</td><td>P0</td></tr>
+  <tr><td>F2-3</td><td>一键导航</td><td>调起微信内置地图，地图缩放级别设为 18，坐标为实地校准值；调起失败时提示「导航启动失败」，不影响后续打卡</td><td>P0</td></tr>
+  <tr><td>F2-4</td><td>盖章动作</td><td>点击打卡后将该点写入本地记录；已打卡的分区再次点击不重复记录；成功后弹出盖章反馈</td><td>P0</td></tr>
+  <tr><td>F2-5</td><td>全收集彩蛋</td><td>集满 7 枚印章后，在盖章反馈关闭后延时触发全收集提示</td><td>P0</td></tr>
+  <tr><td>F2-6</td><td>进度同步</td><td>每次进入页面重新计算已打卡数量与进度，保证跨页面状态一致</td><td>P0</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 9　打卡集章功能需求</p>
+
+  <h3 id="s5-3">5.3　森灵日记</h3>
+  <div class="tw"><table><thead><tr><th style="width:10%">编号</th><th style="width:18%">功能</th><th>规则说明</th><th style="width:8%">优先级</th></tr></thead><tbody>
+  <tr><td>F3-1</td><td>新增日记</td><td>表单含标题、观察内容、心情标签、1 张配图；配图可从相册选择或现场拍摄</td><td>P0</td></tr>
+  <tr><td>F3-2</td><td>必填校验</td><td>标题与观察内容均为必填，任一为空时提示且不写入本地记录</td><td>P0</td></tr>
+  <tr><td>F3-3</td><td>日记列表</td><td>按下笔时间倒序展示，卡片形式呈现标题、心情标签、配图与内容摘要</td><td>P0</td></tr>
+  <tr><td>F3-4</td><td>与线下呼应</td><td>文案与视觉沿用「森林日志」实体手账的版式语言，形成线上线下的对应关系</td><td>P1</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 10　森灵日记功能需求</p>
+
+  <h3 id="s5-4">5.4　等级与徽章</h3>
+  <p>等级按印章数量线性推进，共 4 级；徽章按行为类型解锁，共 8 枚。两者分工不同：等级回答「走到哪一步」，徽章回答「做过哪些事」，后者覆盖日记这类与印章无关的行为，避免用户只为了集章而跳过记录。</p>
+  <div class="tw"><table><thead><tr><th style="width:16%">等级</th><th>名称</th><th>达成条件</th></tr></thead><tbody>
+  <tr><td>1</td><td>预备队员</td><td>印章 0—2 枚</td></tr>
+  <tr><td>2</td><td>见习队员</td><td>印章 3—4 枚</td></tr>
+  <tr><td>3</td><td>正式队员</td><td>印章 5—6 枚</td></tr>
+  <tr><td>4</td><td>森林探险家</td><td>印章 7 枚（全收集）</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 11　等级规则</p>
+  <div class="tw"><table><thead><tr><th>徽章</th><th>解锁条件</th></tr></thead><tbody>
+  <tr><td>初入森林</td><td>完成 1 枚印章</td></tr>
+  <tr><td>创意无限</td><td>完成 2 枚印章</td></tr>
+  <tr><td>勇气可嘉</td><td>完成 3 枚印章</td></tr>
+  <tr><td>活力满满</td><td>完成 4 枚印章</td></tr>
+  <tr><td>自然观察家</td><td>日记累计 3 篇</td></tr>
+  <tr><td>日记达人</td><td>日记累计 7 篇</td></tr>
+  <tr><td>森灵挚友</td><td>印章 5 枚且日记 3 篇</td></tr>
+  <tr><td>全收集大师</td><td>完成 7 枚印章</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 12　徽章解锁条件</p>
+  <div class="tw"><table><thead><tr><th style="width:10%">编号</th><th style="width:18%">功能</th><th>规则说明</th><th style="width:8%">优先级</th></tr></thead><tbody>
+  <tr><td>F4-1</td><td>数据概览</td><td>展示集章数、日记数、当前等级与升级进度</td><td>P0</td></tr>
+  <tr><td>F4-2</td><td>印章收藏墙</td><td>以 7 枚印章的矩阵展示收集状态，未获得的印章置灰</td><td>P0</td></tr>
+  <tr><td>F4-3</td><td>徽章墙</td><td>展示 8 枚徽章，未解锁显示灰色与锁定态</td><td>P0</td></tr>
+  <tr><td>F4-4</td><td>成就海报</td><td>以画布绘制海报，含等级、已获印章、集章与日记数量，可保存至相册</td><td>P0</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 13　我的页面功能需求</p>
+
+  <h3 id="s5-5">5.5　状态与异常</h3>
+  <div class="tw"><table><thead><tr><th>场景</th><th>触发条件</th><th>产品表现</th></tr></thead><tbody>
+  <tr><td>未打卡</td><td>该分区尚未集章</td><td>印章区域显示为轮廓态，按钮为可点击</td></tr>
+  <tr><td>已打卡</td><td>该分区已集章</td><td>显示印章实色与打卡时间，按钮不可重复点击</td></tr>
+  <tr><td>全收集</td><td>7 枚印章全部完成</td><td>触发全收集提示，等级升至森林探险家</td></tr>
+  <tr><td>空数据</td><td>未产生日记或未打卡</td><td>列表与印章墙保留占位，给出下一步引导文案</td></tr>
+  <tr><td>导航失败</td><td>用户未授权定位或系统拒绝</td><td>提示导航启动失败，打卡流程继续可用</td></tr>
+  <tr><td>配图授权被拒</td><td>相册与相机权限均未开启</td><td>允许仅保存文字日记，不阻断提交</td></tr>
+  <tr><td>存储被清理</td><td>用户清理微信缓存或更换设备</td><td>进度归零，属已知限制，V1.1 通过云同步解决</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 14　状态与异常处理</p>
+
+  <h2 class="part" id="s6">6　数据与度量</h2>
+  <p>V1.0 无后端，行为数据暂不可汇总。下表定义上线后必须采集的事件与参数，作为 V1.1 接入轻量数据能力时的埋点依据。</p>
+  <div class="tw"><table><thead><tr><th>事件</th><th>触发时机</th><th>关键参数</th><th>用途</th></tr></thead><tbody>
+  <tr><td>page_view</td><td>进入任一页面</td><td>page、来源页</td><td>页面到达与路径分析</td></tr>
+  <tr><td>zone_detail_open</td><td>打开分区详情</td><td>分区 id</td><td>分区关注度</td></tr>
+  <tr><td>nav_click</td><td>点击一键导航</td><td>分区 id、结果</td><td>导航使用率与失败率</td></tr>
+  <tr><td>checkin_success</td><td>盖章成功</td><td>分区 id、当前印章数、距上次打卡间隔</td><td>集章完成率与节奏</td></tr>
+  <tr><td>diary_create</td><td>日记保存成功</td><td>是否配图、心情标签</td><td>日记转化率</td></tr>
+  <tr><td>badge_unlock</td><td>徽章解锁</td><td>徽章名</td><td>激励触发点</td></tr>
+  <tr><td>poster_generate</td><td>生成海报</td><td>等级、印章数</td><td>分享意愿</td></tr>
+  <tr><td>poster_save</td><td>保存海报到相册</td><td>等级</td><td>实际传播量</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 15　埋点方案</p>
+
+  <h2 class="part" id="s7">7　非功能需求</h2>
+  <div class="tw"><table><thead><tr><th style="width:14%">维度</th><th>要求</th></tr></thead><tbody>
+  <tr><td>性能</td><td>首页首屏渲染不超过 1 秒；本地存储读写不超过 50 毫秒；单页资源体积控制在 500 KB 以内</td></tr>
+  <tr><td>兼容</td><td>支持微信基础库 2.x 及以上版本，覆盖 iOS 与 Android 主流机型</td></tr>
+  <tr><td>可用性</td><td>无网络环境下打卡、日记、海报功能均可完成，不出现阻断式加载</td></tr>
+  <tr><td>易用性</td><td>核心操作单手可达；印章与按钮的触控区域不小于 44 像素</td></tr>
+  <tr><td>合规</td><td>不采集儿童身份信息，不设登录，配图仅存于本地，不上传服务器</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 16　非功能需求</p>
+
+  <h2 class="part" id="s8">8　迭代规划</h2>
+  <div class="tw"><table><thead><tr><th style="width:9%">版本</th><th>目标</th><th>核心内容</th><th>验收标准</th></tr></thead><tbody>
+  <tr><td>V1.1</td><td>补足体验与内容</td><td>打卡音效、植物识别科普、分区讲解、100 米范围打卡校验</td><td>打卡可校验位置；7 个分区均有科普内容</td></tr>
+  <tr><td>V1.2</td><td>建立社交与数据</td><td>组队打卡、日记点赞、轻量云函数上报</td><td>园区可获得分区热度报表</td></tr>
+  <tr><td>V1.3</td><td>打通商业链路</td><td>集章积分、文创兑换、活动绑定</td><td>积分可兑换实物并核销</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 17　版本规划</p>
+
+  <h2 class="part" id="s9">9　风险与待验证</h2>
+  <div class="tw"><table><thead><tr><th>风险</th><th>影响</th><th>应对</th></tr></thead><tbody>
+  <tr><td>打卡无地理围栏，可远程完成</td><td>集章数据不代表真实到访，运营判断失真</td><td>V1.1 引入 100 米范围校验，并保留人工核销作为兜底</td></tr>
+  <tr><td>无后端，数据不可汇总</td><td>园区无法据此调整分区运营</td><td>V1.2 接入云函数，仅上报计数类数据</td></tr>
+  <tr><td>儿童识字量有限</td><td>核心流程实际由家长完成</td><td>文案配图化，印章与按钮以图形为主</td></tr>
+  <tr><td>IP 版权与形象一致</td><td>线上线下形象不统一，削弱识别度</td><td>沿用既有视觉规范，角色设定与线下物料同源</td></tr>
+  <tr><td>单次游园时长有限</td><td>7 枚印章难以一次集满</td><td>允许跨次累计，进度长期保留</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 18　风险与应对</p>
+
+  <footer>
+    王皓莹 · 2026　｜　<a href="index.html">返回作品集</a>　·　<a href="forest.html">打开交互原型</a>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>疯狂猜词 · 产品需求文档（PRD）· 王皓莹</title>
+<meta name="description" content="《疯狂猜词》派对猜词小游戏产品需求文档：文档说明、背景与问题、用户与场景、方案总览、功能需求、数据与度量、非功能需求、迭代规划、风险与待验证。">
+<style>
+  :root{
+    --ink:#221B13; --ink2:#4A3E2E; --paper:#F7F1E3; --paper2:#FFFDF7; --line:#D8CBB0;
+    --seal:#B4441F; --muted:#7A6A52; --green:#B4441F;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);line-height:1.9;
+    font-family:"Songti SC","SimSun","Noto Serif SC",serif;-webkit-text-size-adjust:100%}
+  .page{max-width:880px;margin:0 auto;padding:44px 20px 88px;background:var(--paper2);
+    border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .back{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12.5px;
+    letter-spacing:1px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--seal)}
+  .kicker{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;
+    letter-spacing:5px;color:var(--seal);margin:18px 0 0}
+  h1{font-size:38px;letter-spacing:6px;margin:6px 0 2px;font-weight:400}
+  .sub{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;
+    letter-spacing:3.5px;color:var(--muted);margin:0 0 14px}
+  .lead{font-size:16px;color:var(--ink2);margin:12px 0 0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 24px;margin:20px 0 0;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:1px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:400}
+  .rule{height:1px;background:var(--line);margin:28px 0 0}
+  nav.toc{display:grid;gap:2px;margin:16px 0 0;padding:16px 18px;background:#FBF2EC;
+    border-left:3px solid var(--seal)}
+  nav.toc a{text-decoration:none;color:var(--ink2);font-size:14px;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.5px}
+  nav.toc a.l1{color:var(--ink);margin-top:8px;font-size:14.5px}
+  nav.toc a.l1:first-child{margin-top:0}
+  nav.toc a.l2{padding-left:16px;font-size:13px;color:var(--muted)}
+  nav.toc a:hover{color:var(--seal)}
+  h2.part{font-size:22px;letter-spacing:3px;margin:56px 0 10px;font-weight:400;
+    border-bottom:1px solid var(--line);padding-bottom:10px;scroll-margin-top:20px}
+  h3{font-size:17px;letter-spacing:1px;margin:32px 0 4px;font-weight:400;scroll-margin-top:20px}
+  p{margin:12px 0;font-size:15px;text-align:justify}
+  p.li{padding-left:14px;position:relative}
+  p.li:before{content:"·";position:absolute;left:2px;color:var(--seal)}
+  p.gloss{font-size:14.5px;color:var(--ink2);background:#FBF2EC;padding:10px 16px;border-left:2px solid var(--seal)}
+  p.tcap{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:var(--muted);
+    letter-spacing:.5px;margin:8px 0 0;text-align:center}
+  .tw{margin:16px 0 0;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.7}
+  th,td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+  th{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11.5px;
+    letter-spacing:1.5px;color:var(--muted);font-weight:400;border-bottom:1px solid #C2B496}
+  tbody tr:last-child td{border-bottom:1px solid #C2B496}
+  footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:1px;color:var(--muted)}
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--seal)}
+  @media (min-width:720px){
+    .page{padding:56px 52px 96px}
+    h1{font-size:44px}
+    p{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a class="back" href="index.html">← 返回作品集</a>
+  <div class="kicker">产品需求文档 ／ 个人项目</div>
+  <h1>疯狂猜词</h1>
+  <p class="sub">CRAZY GUESS · PRODUCT REQUIREMENTS DOCUMENT</p>
+  <p class="lead">派对猜词小游戏　·　一人举机、同伴描述、单局 60 秒</p>
+
+  <div class="meta">
+    <div>版本　<b>V1.0</b></div>
+    <div>日期　<b>2026 年 12 月</b></div>
+    <div>撰写　<b>王皓莹</b></div>
+    <div>篇幅　<b>9 章 · 16 张表</b></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <p class="gloss">项目性质：本文档为毕业设计作品，处于方案阶段。产品未交付、未推广，没有真实用户与运营数据；文中的场景判断、指标目标与效果预估均来自设计推演与自测，标注为假设的部分需在真实使用后修正。</p>
+
+  <nav class="toc">
+    <a class="l1" href="#s1">1　文档说明</a>
+    <a class="l1" href="#s2">2　背景与问题</a>
+    <a class="l2" href="#s2-1">2.1　场景</a>
+    <a class="l2" href="#s2-2">2.2　问题定义</a>
+    <a class="l2" href="#s2-3">2.3　产品目标</a>
+    <a class="l2" href="#s2-4">2.4　成功指标</a>
+    <a class="l2" href="#s2-5">2.5　本期范围</a>
+    <a class="l1" href="#s3">3　用户与使用场景</a>
+    <a class="l2" href="#s3-1">3.1　角色分工</a>
+    <a class="l2" href="#s3-2">3.2　核心场景</a>
+    <a class="l1" href="#s4">4　方案总览</a>
+    <a class="l2" href="#s4-1">4.1　产品结构</a>
+    <a class="l2" href="#s4-2">4.2　核心流程</a>
+    <a class="l2" href="#s4-3">4.3　设计约束</a>
+    <a class="l1" href="#s5">5　功能需求</a>
+    <a class="l2" href="#s5-1">5.1　首页</a>
+    <a class="l2" href="#s5-2">5.2　准备页</a>
+    <a class="l2" href="#s5-3">5.3　游戏页</a>
+    <a class="l2" href="#s5-4">5.4　结算页</a>
+    <a class="l2" href="#s5-5">5.5　词库</a>
+    <a class="l2" href="#s5-6">5.6　状态与异常</a>
+    <a class="l1" href="#s6">6　数据与度量</a>
+    <a class="l1" href="#s7">7　非功能需求</a>
+    <a class="l1" href="#s8">8　迭代规划</a>
+    <a class="l1" href="#s9">9　风险与待验证</a>
+  </nav>
+
+  <h2 class="part" id="s1">1　文档说明</h2>
+
+  <p>本文档描述「疯狂猜词」小程序 V1.0 的产品目标、规则设计、页面结构等。该产品的全部设计围绕一条判断标准展开：新玩家不看说明也能在五秒内开始玩。文档中的功能取舍因此都以此为优先。</p>
+
+  <div class="tw"><table><thead><tr><th style="width:30%">项目</th><th>内容</th></tr></thead><tbody>
+  <tr><td>产品名称</td><td>疯狂猜词</td></tr>
+  <tr><td>产品形态</td><td>微信原生小程序，纯前端实现，词库内置</td></tr>
+  <tr><td>当前版本</td><td>V1.0，四页流程完整可运行</td></tr>
+  <tr><td>核心玩法</td><td>一人举机、同伴描述、限时猜词，单局 60 秒</td></tr>
+  <tr><td>本文档适用范围</td><td>规则设计、交互细节、边界处理与迭代规划</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 1　文档基本信息</p>
+
+  <h2 class="part" id="s2">2　背景与问题</h2>
+
+  <h3 id="s2-1">2.1　场景</h3>
+  <p>聚会、等餐、排队、团建破冰这类碎片场景，通常有一桌人、一部手机、几分钟空闲，最缺的不是内容，而是一个「五秒钟能讲清、谁都能立刻上手」的游戏。这类场景对产品的要求与手机游戏相反：屏幕使用时间越短越好，人和人对视越多越好。</p>
+
+  <h3 id="s2-2">2.2　问题定义</h3>
+  <p class="li">规则解释成本高：多数派对游戏需要先读一遍说明，主持人还得再讲一遍，热闹的气氛在解释阶段就消耗掉了。</p>
+  <p class="li">操作占用注意力：需要输入文字或做选择的游戏，会让所有人低头看屏幕，破坏面对面交流的前提。</p>
+  <p class="li">局时长不确定：没有明确终点的游戏难以嵌入等餐、排队这类边界清晰的时间片段。</p>
+
+  <h3 id="s2-3">2.3　产品目标</h3>
+  <p>把一局游戏压缩到一次判断、两个按钮、六十秒。规则只有三条，页面只有四个，输入为零。屏幕在整局中只承担两件事：显示当前词、记录对错，其余全部交给站在周围的人。</p>
+
+  <h3 id="s2-4">2.4　成功指标</h3>
+  <p>V1.0 为原型阶段，尚无真实用户数据。下表指标用于定义验收标准，其中前两项可通过小样本可用性测试先行验证。</p>
+  <div class="tw"><table><thead><tr><th>指标</th><th>计算口径</th><th>目标值</th><th>验证方式</th></tr></thead><tbody>
+  <tr><td>规则理解率</td><td>不看说明即能正确操作首张卡的新玩家数 ÷ 参与测试的新玩家数</td><td>≥90%</td><td>5 人可用性测试</td></tr>
+  <tr><td>单局完成率</td><td>完成 60 秒或词库耗尽并进入结算的局数 ÷ 开始的局数</td><td>≥95%</td><td>可用性测试 + 埋点</td></tr>
+  <tr><td>平均猜对数</td><td>结算页显示的猜对数量</td><td>6—10 个</td><td>埋点统计</td></tr>
+  <tr><td>再来一局率</td><td>结算后点击再来一局的次数 ÷ 结算次数</td><td>≥40%</td><td>埋点统计</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 2　核心指标与口径</p>
+
+  <h3 id="s2-5">2.5　本期范围</h3>
+  <div class="tw"><table><thead><tr><th style="width:16%">类别</th><th>内容</th></tr></thead><tbody>
+  <tr><td>本期实现</td><td>4 种词库共 57 词、60 秒计时、猜对与跳过、结算页、再来一局</td></tr>
+  <tr><td>本期不做</td><td>联机对战、排行榜、自定义词库、语音识别、账号体系</td></tr>
+  <tr><td>后续承接</td><td>见第 8 章迭代规划</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 3　V1.0 范围界定</p>
+
+  <h2 class="part" id="s3">3　用户与使用场景</h2>
+
+  <h3 id="s3-1">3.1　角色分工</h3>
+  <p>本产品是一人对多人的结构，同一个用户在不同回合承担不同角色。设计上必须保证「看不到词的人」和「看得到词的人」都能凭颜色判断，而不依赖文字。</p>
+  <div class="tw"><table><thead><tr><th>角色</th><th>人数</th><th>能看到什么</th><th>需要做什么</th></tr></thead><tbody>
+  <tr><td>持机者</td><td>1 人</td><td>把手机举到额头，屏幕朝外，本人看不到词</td><td>根据同伴描述作答，判断后按绿色或黄色按钮</td></tr>
+  <tr><td>描述者</td><td>1—7 人</td><td>能看到屏幕上的词</td><td>用描述、比划或提示词帮助持机者猜中</td></tr>
+  <tr><td>旁观者</td><td>不限</td><td>与描述者相同</td><td>围观、补充提示、维持气氛</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 4　角色分工</p>
+
+  <h3 id="s3-2">3.2　核心场景</h3>
+  <div class="tw"><table><thead><tr><th>场景</th><th>时间特征</th><th>对本产品的要求</th></tr></thead><tbody>
+  <tr><td>等餐、排队</td><td>3—10 分钟，随时可能被打断</td><td>单局短、可随时中止、无需存档</td></tr>
+  <tr><td>聚会暖场</td><td>参与人数多，水平参差</td><td>规则必须一次讲清，不设门槛</td></tr>
+  <tr><td>团建破冰</td><td>需要制造互动与笑点</td><td>词库要有反差，跳过不惩罚，避免尴尬</td></tr>
+  <tr><td>通勤、独处</td><td>单人场景</td><td>不作为主要场景，但需保证单人也能玩</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 5　使用场景</p>
+
+  <h2 class="part" id="s4">4　方案总览</h2>
+
+  <h3 id="s4-1">4.1　产品结构</h3>
+  <div class="tw"><table><thead><tr><th>页面</th><th>路径</th><th>主要职责</th></tr></thead><tbody>
+  <tr><td>首页</td><td>pages/index/index</td><td>说明玩法、选择词库、开始游戏</td></tr>
+  <tr><td>准备页</td><td>pages/ready/ready</td><td>3 秒倒计时，提示玩家转身举机</td></tr>
+  <tr><td>游戏页</td><td>pages/game/game</td><td>显示当前词与倒计时，承接猜对与跳过</td></tr>
+  <tr><td>结算页</td><td>pages/result/result</td><td>展示得分与词语明细，提供再来一局</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 6　页面结构</p>
+
+  <h3 id="s4-2">4.2　核心流程</h3>
+  <p>首页选择词库后进入准备页，3 秒倒计时结束自动进入游戏页；游戏页在 60 秒用尽或词库用完时结束，进入结算页；结算页可再来一局或返回首页。全流程没有分支，也没有需要返回修改的设置项。</p>
+
+  <h3 id="s4-3">4.3　设计约束</h3>
+  <p>三条约束贯穿全部页面，任何新增功能都不得破坏这三条。</p>
+  <p class="li">一屏一判断：游戏页只呈现一个词和两个按钮，不出现分数、进度、设置等干扰信息。</p>
+  <p class="li">颜色即语义：猜对为绿色，跳过为黄色，两者在强光与远距离下仍可区分，用户不需要读文字。</p>
+  <p class="li">绝不惩罚：跳过不扣分、不中断、不提示失败，避免持机者因为怕错而犹豫，拖慢整局节奏。</p>
+
+  <h2 class="part" id="s5">5　功能需求</h2>
+
+  <h3 id="s5-1">5.1　首页</h3>
+  <div class="tw"><table><thead><tr><th style="width:10%">编号</th><th style="width:20%">功能</th><th>规则说明</th><th style="width:8%">优先级</th></tr></thead><tbody>
+  <tr><td>F1-1</td><td>玩法说明</td><td>顶部一句玩法，下方三条规则卡片：每局 60 秒、猜对加 1 分、跳过不加分</td><td>P0</td></tr>
+  <tr><td>F1-2</td><td>词库选择</td><td>四类词库单选，默认选中第一类，选中状态需明显可辨</td><td>P0</td></tr>
+  <tr><td>F1-3</td><td>开始游戏</td><td>携带所选词库进入准备页</td><td>P0</td></tr>
+  <tr><td>F1-4</td><td>自定义导航栏</td><td>页面不显示系统标题栏，避免与视觉风格冲突</td><td>P1</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 7　首页功能需求</p>
+
+  <h3 id="s5-2">5.2　准备页</h3>
+  <div class="tw"><table><thead><tr><th style="width:10%">编号</th><th style="width:20%">功能</th><th>规则说明</th><th style="width:8%">优先级</th></tr></thead><tbody>
+  <tr><td>F2-1</td><td>倒计时</td><td>显示 3、2、1，每秒递减，结束自动进入游戏页</td><td>P0</td></tr>
+  <tr><td>F2-2</td><td>操作提示</td><td>提示玩家把屏幕朝向同伴、举至额头位置</td><td>P0</td></tr>
+  <tr><td>F2-3</td><td>中止返回</td><td>倒计时期间允许返回首页，返回后不保留任何局内状态</td><td>P0</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 8　准备页功能需求</p>
+
+  <h3 id="s5-3">5.3　游戏页</h3>
+  <div class="tw"><table><thead><tr><th style="width:10%">编号</th><th style="width:20%">功能</th><th>规则说明</th><th style="width:8%">优先级</th></tr></thead><tbody>
+  <tr><td>F3-1</td><td>倒计时显示</td><td>顶部显示剩余秒数，从 60 开始每秒递减，归零立即结算</td><td>P0</td></tr>
+  <tr><td>F3-2</td><td>词语展示</td><td>屏幕正中显示当前词，字号不小于 96rpx 并加粗，保证 50 厘米外可读</td><td>P0</td></tr>
+  <tr><td>F3-3</td><td>猜对</td><td>记 1 分，词进入猜对列表，切换至下一个词</td><td>P0</td></tr>
+  <tr><td>F3-4</td><td>跳过</td><td>不计分，词进入跳过列表，切换至下一个词</td><td>P0</td></tr>
+  <tr><td>F3-5</td><td>出词规则</td><td>进入页面时对所选词库一次性洗牌，整局内同一词不重复出现</td><td>P0</td></tr>
+  <tr><td>F3-6</td><td>结束判定</td><td>时间归零或词库用尽，两个条件均触发结算，且只结算一次</td><td>P0</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 9　游戏页功能需求</p>
+
+  <h3 id="s5-4">5.4　结算页</h3>
+  <div class="tw"><table><thead><tr><th style="width:10%">编号</th><th style="width:20%">功能</th><th>规则说明</th><th style="width:8%">优先级</th></tr></thead><tbody>
+  <tr><td>F4-1</td><td>本局得分</td><td>以本局猜对数量作为得分，大号数字突出展示</td><td>P0</td></tr>
+  <tr><td>F4-2</td><td>结果文案</td><td>一句结果说明，随得分给出对应表述</td><td>P1</td></tr>
+  <tr><td>F4-3</td><td>词语明细</td><td>猜对的词以绿色标签排列；跳过的词以灰色标签排列，无跳过词时整块不显示</td><td>P0</td></tr>
+  <tr><td>F4-4</td><td>再来一局</td><td>回到准备页，重新洗牌，不保留上一局词语</td><td>P0</td></tr>
+  <tr><td>F4-5</td><td>返回首页</td><td>回到首页，保留上次选择的词库</td><td>P0</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 10　结算页功能需求</p>
+
+  <h3 id="s5-5">5.5　词库</h3>
+  <p>词库按场景差异分为四类，共 57 个词。分类的作用是让主持者在开局前按人群选择难度：动作类最适合破冰，生活类覆盖面最广。</p>
+  <div class="tw"><table><thead><tr><th>词库</th><th>词数</th><th>词例</th><th>适用人群</th></tr></thead><tbody>
+  <tr><td>动物</td><td>12</td><td>长颈鹿、企鹅、章鱼、考拉、袋鼠</td><td>全年龄，儿童参与时首选</td></tr>
+  <tr><td>美食</td><td>12</td><td>火锅、冰淇淋、烤串、饺子、奶茶</td><td>熟悉饮食文化的人群，接受度高</td></tr>
+  <tr><td>动作</td><td>12</td><td>刷牙、跳绳、打喷嚏、放风筝、挤地铁</td><td>破冰场景，可用肢体比划</td></tr>
+  <tr><td>生活</td><td>21</td><td>雨伞、眼镜、洗衣机等日常物品</td><td>覆盖面最广，适合混合人群</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 11　词库构成</p>
+
+  <h3 id="s5-6">5.6　状态与异常</h3>
+  <div class="tw"><table><thead><tr><th>场景</th><th>触发条件</th><th>产品表现</th></tr></thead><tbody>
+  <tr><td>词库为空</td><td>所选分类无可用词</td><td>跳过游戏页直接结算，避免出现空屏</td></tr>
+  <tr><td>词库用尽</td><td>时间未到但词已全部出过</td><td>立即结算，已出词数即为本局总词数</td></tr>
+  <tr><td>重复点击</td><td>结算瞬间连续点击按钮</td><td>以结束标记拦截，只结算一次，得分不重复累加</td></tr>
+  <tr><td>中途退出</td><td>游戏页被返回或关闭</td><td>清除计时器，本局不计入结算</td></tr>
+  <tr><td>计时漂移</td><td>切至后台再返回</td><td>回到前台时按实际流逝时间校准剩余秒数</td></tr>
+  <tr><td>权限与网络</td><td>无网络或无相关授权</td><td>全部功能不依赖网络与系统权限，可正常游玩</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 12　状态与异常处理</p>
+
+  <h2 class="part" id="s6">6　数据与度量</h2>
+  <div class="tw"><table><thead><tr><th>事件</th><th>触发时机</th><th>关键参数</th><th>用途</th></tr></thead><tbody>
+  <tr><td>game_start</td><td>进入游戏页</td><td>词库 id、词库词数</td><td>开局量、词库偏好</td></tr>
+  <tr><td>word_correct</td><td>点击猜对</td><td>当前词、已用时</td><td>单局节奏与难度</td></tr>
+  <tr><td>word_skip</td><td>点击跳过</td><td>当前词、已用时</td><td>识别过难词，用于词库优化</td></tr>
+  <tr><td>game_end</td><td>进入结算页</td><td>得分、实际时长、出词数、结束原因</td><td>完成率与用尽率</td></tr>
+  <tr><td>replay</td><td>点击再来一局</td><td>上一局得分</td><td>留存意愿</td></tr>
+  <tr><td>share</td><td>保存或分享战绩</td><td>得分、词库</td><td>传播效果</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 13　埋点方案</p>
+  <p>其中 word_skip 的累计数据直接用于词库迭代：被跳过比例显著高于均值的词，说明描述困难或存在歧义，应替换而非保留。这是本产品唯一需要持续运营的数据资产。</p>
+
+  <h2 class="part" id="s7">7　非功能需求</h2>
+  <div class="tw"><table><thead><tr><th style="width:14%">维度</th><th>要求</th></tr></thead><tbody>
+  <tr><td>性能</td><td>首屏渲染不超过 1 秒；无网络请求，词库随包内置</td></tr>
+  <tr><td>可读性</td><td>词语字号不小于 96rpx 并加粗；按钮高度不低于 96rpx；底部按钮不得遮挡词语</td></tr>
+  <tr><td>操作</td><td>单手可完成全部操作，持机者无需低头查看按钮位置</td></tr>
+  <tr><td>兼容</td><td>支持微信基础库 2.x 及以上版本，横竖屏均可正常显示</td></tr>
+  <tr><td>内容</td><td>词库不含暴力、低俗、易引起不适的词汇，适配家庭与团建场景</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 14　非功能需求</p>
+
+  <h2 class="part" id="s8">8　迭代规划</h2>
+  <div class="tw"><table><thead><tr><th style="width:9%">版本</th><th>目标</th><th>核心内容</th><th>验收标准</th></tr></thead><tbody>
+  <tr><td>V1.1</td><td>提升单局质量</td><td>计时前后台校准、词库扩充至 120 词、按键音效、连跳冷却</td><td>切后台返回后倒计时误差不超过 1 秒</td></tr>
+  <tr><td>V1.2</td><td>降低内容运营成本</td><td>自定义词库（用户自行录入）、双队对抗计分</td><td>可保存自定义词库并在下一局复用</td></tr>
+  <tr><td>V1.3</td><td>强化传播</td><td>战绩分享海报、好友榜、月度热门词</td><td>分享可带来新用户进入</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 15　版本规划</p>
+
+  <h2 class="part" id="s9">9　风险与待验证</h2>
+  <div class="tw"><table><thead><tr><th>风险</th><th>影响</th><th>应对</th></tr></thead><tbody>
+  <tr><td>词库仅 57 词，重复游玩新鲜度下降</td><td>复玩率低于目标</td><td>V1.1 扩充词库，并按跳过率替换难词</td></tr>
+  <tr><td>描述者可能直接说出词中字</td><td>规则被绕过，体验失真</td><td>产品不做强制校验，靠线下约定；V1.2 通过计分对抗弱化</td></tr>
+  <tr><td>单手举机 60 秒产生疲劳</td><td>中途放弃率上升</td><td>V1.1 实测持机时长，必要时拆分为 45 秒</td></tr>
+  <tr><td>安静场景不适用</td><td>地铁、图书馆等场景无法使用</td><td>定位为聚会产品，不为此增加静音模式</td></tr>
+  <tr><td>无账号，成绩不沉淀</td><td>缺少长期激励</td><td>V1.2 引入本地战绩与好友榜</td></tr>
+  </tbody></table></div>
+  <p class="tcap">表 16　风险与应对</p>
+
+  <footer>
+    王皓莹 · 2026　｜　<a href="index.html">返回作品集</a>　·　<a href="guess.html">打开交互原型</a>
+  </footer>
+
+</div>
+</body>
+</html>
